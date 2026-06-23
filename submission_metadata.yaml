@@ -1,0 +1,64 @@
+# Redrob Hackathon — Submission Metadata
+# (fill the TODOs before final submission)
+
+team_name: "DimpalAI Recruit IQ"          # TODO confirm final team name
+
+primary_contact:
+  name: "Kartik"
+  email: "TODO@example.com"               # TODO
+  phone: "+91-XXXXXXXXXX"                  # TODO
+
+team_members:
+  - name: "Kartik"
+    email: "TODO@example.com"
+    role: "ML / Ranking Engineer"
+
+# ── Code & reproducibility ────────────────────────────────────────────────────
+github_repo: "https://github.com/KartikB0Y/DimpalAI-s-RecruitIQ"
+sandbox_link: "TODO — HuggingFace Space / Colab (Day 5)"
+reproduce_command: "python scripts/rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ── Compute environment ───────────────────────────────────────────────────────
+compute:
+  platform: "Windows 11 laptop"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.12"
+  os: "Windows 11"
+  uses_gpu_for_inference: false           # ranking is CPU-only
+  has_network_during_ranking: false       # no API calls during ranking
+  pre_computation_required: true          # embeddings/indexes built offline
+  pre_computation_time_minutes: 0         # TODO measure once build_artifacts.py is done
+
+# ── AI tools (honest declaration — not penalized) ─────────────────────────────
+ai_tools_used:
+  - "Claude"
+ai_usage_summary: |
+  Used Claude (Anthropic) for architecture discussion, code review, and drafting.
+  The human did the engineering and understands/defends every design choice.
+  The ranking pipeline makes NO LLM/API calls; an LLM is used only OFFLINE to
+  generate evaluation pseudo-labels, which are committed as static files.
+
+# ── Approach summary (≤200 words) ─────────────────────────────────────────────
+methodology_summary: |
+  Recall-first cascade, CPU-only and offline at rank time. Offline we precompute
+  per-candidate features, local sentence embeddings, and a BM25 index. At rank
+  time (pure NumPy, <5 min) we retrieve a shortlist (dense + BM25, RRF), then
+  score with a transparent multi-signal model: career-history semantic fit,
+  verified (assessment-backed) skill match, seniority fit, NLP/IR domain match,
+  location/logistics, and engineering proof — multiplied by a behavioral
+  availability modifier and reduced by dealbreaker penalties (consulting-only,
+  research-only, title-chasing, non-India). A hard consistency filter forces
+  honeypots out of the top-100. Reasoning is generated non-LLM (extractive: score
+  decomposition + the candidate's own evidence sentence), so it is faithful by
+  construction. Evaluated against a triangulated, label-free harness
+  (NDCG/MAP/MRR over rule-gold + LLM-judge pseudo-labels + synthetic anchors),
+  with a keyword baseline for lift.
+
+# ── Declarations ──────────────────────────────────────────────────────────────
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

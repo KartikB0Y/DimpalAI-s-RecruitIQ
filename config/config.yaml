@@ -1,0 +1,57 @@
+# DimpalAI Recruit IQ — single source of tunable constants (no magic numbers in code)
+
+seed: 42
+
+paths:
+  candidates: "dataset/[PUB] India_runs_data_and_ai_challenge/India_runs_data_and_ai_challenge/candidates.jsonl"
+  artifacts_dir: "artifacts"
+  out: "submission.csv"
+
+embedding:
+  model: "BAAI/bge-small-en-v1.5"   # local, CPU, 384-dim; downloaded offline
+  dim: 384
+  normalize: true
+
+retrieval:
+  shortlist_k: 2000     # recall stage: how many candidates pass to scoring
+  rrf_k: 60             # Reciprocal Rank Fusion constant
+
+# Role-aware category weights (RoleSpec). Tuned against the local eval harness.
+weights:
+  career_semantic_fit: 0.32
+  verified_skill_match: 0.22
+  seniority_fit: 0.14
+  domain_match: 0.12
+  location_logistics: 0.12
+  engineering_proof: 0.08
+
+# Behavioral availability multiplier (applied on top of the weighted score).
+behavioral:
+  base: 0.40
+  recency_w: 0.25
+  open_to_work_w: 0.15
+  response_rate_w: 0.20
+  stale_days: 120       # last_active older than this => penalized
+
+# Dealbreaker penalties (subtractive).
+penalties:
+  consulting_only: 0.25
+  research_only: 0.25
+  title_chaser: 0.15
+  cv_speech_only: 0.20
+  not_coding_18mo: 0.15
+  non_india_no_relocate: 0.30
+
+seniority:
+  ideal_low: 6
+  ideal_high: 8
+  band_low: 5
+  band_high: 9
+
+ranking:
+  tier: "A"             # "A" = transparent weighted scorer; "B" = LightGBM LambdaMART
+  top_n: 100
+
+honeypot:
+  expert_zero_duration: true     # proficiency==expert & duration_months==0
+  exp_vs_career_tolerance: 3.0   # years_of_experience >> sum(durations) by this many yrs
