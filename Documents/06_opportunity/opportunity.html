@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 · Opportunity — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html" class="active">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">06 · Opportunity</span>
+    <h1>How we win — not just compete</h1>
+    <p>Where to spend the ~5 days so the score moves the most, and how to beat the predictable field.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The thesis</h2>
+    <div class="callout good" style="font-size:16px">
+      We win by reading <b>career history and behavior</b>, not skill keywords — so we catch the great candidates the dataset hides and refuse the traps it plants — and we <b>prove</b> it with a local eval + a keyword-baseline lift chart.
+    </div>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="stat"><div class="num">50%</div><div class="lbl">of the score is NDCG@10 — top-10 dominated</div></div>
+      <div class="stat t-teal"><div class="num">≥2</div><div class="lbl">hero candidates keyword filters bury</div></div>
+      <div class="stat t-red"><div class="num">0</div><div class="lbl">honeypots in our top 100 (DQ guard)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Read of the field</h2>
+    <table>
+      <thead><tr><th>Most teams will…</th><th>Result</th><th>Our counter-move</th></tr></thead>
+      <tbody>
+        <tr><td>Embed profiles + cosine to JD</td><td>Ranks <b>keyword-stuffers</b> high → tanks NDCG, risks honeypot DQ</td><td>Verified skills + career semantics + behavioral multiplier</td></tr>
+        <tr><td>Read only skills + title</td><td>Miss the <b>plain-language Tier-5s</b></td><td>Embed the career <b>descriptions</b></td></tr>
+        <tr><td>Ignore behavioral signals</td><td>Rank ghosts who can't be hired</td><td>Availability multiplier</td></tr>
+        <tr><td>No impossible-profile check</td><td><b>Honeypots in top 100 → disqualified</b></td><td>Consistency filter + self-check</td></tr>
+        <tr><td>Call an LLM per candidate</td><td>Blows the 5-min/no-net budget → Stage-3 DQ</td><td>Offline pre-compute + fast CPU ranker</td></tr>
+        <tr><td>Submit many variations</td><td>No leaderboard; 3-submission cap wasted</td><td>Validate locally; submit deliberately</td></tr>
+      </tbody>
+    </table>
+    <div class="callout info"><b>Where the bar is low and we leap it:</b> trap-awareness · behavioral signals · local eval · "does it actually run in the sandbox."</div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Hero examples (engineer these deliberately)</h2>
+    <div class="grid g2">
+      <div class="card"><h3>① Title mismatch</h3><p class="muted">A "Software Engineer" whose history shows they <b>built a recommendation system at a product company</b>. Keyword filter: buried. Us: top 10, with the evidence quoted.</p></div>
+      <div class="card"><h3>② Vocabulary mismatch</h3><p class="muted">Describes "built retrieval over user docs" vs the JD's "embeddings-based retrieval." Semantic match catches it.</p></div>
+      <div class="card"><h3>③ The stuffer we rejected</h3><p class="muted">An "HR Manager with 9 AI skills" (the sample rank-1 trap) pushed <b>down</b>, with the reason: skills unbacked, non-engineering trajectory.</p></div>
+      <div class="card"><h3>④ The behavioral flip</h3><p class="muted">Two near-identical profiles; we rank the active, responsive one above the 6-months-stale ghost.</p></div>
+    </div>
+    <p class="muted" style="font-size:13px">These four + the keyword-baseline lift chart <b>are</b> the pitch.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> Effort / ROI allocation</h2>
+    <table>
+      <thead><tr><th>Investment</th><th>Score ROI</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Feature mining (career + behavioral)</td><td>Highest (drives NDCG)</td><td><span class="pill p-p0">P0</span></td></tr>
+        <tr><td>Hybrid retrieval + multi-signal scoring</td><td>Highest</td><td><span class="pill p-p0">P0</span></td></tr>
+        <tr><td>Honeypot / consistency filter</td><td>Avoids DQ (infinite ROI)</td><td><span class="pill p-p0">P0</span></td></tr>
+        <tr><td>Local eval harness</td><td>The only feedback we get</td><td><span class="pill p-p0">P0</span></td></tr>
+        <tr><td>Grounded reasoning + hero examples</td><td>High (Stage 4 + deck)</td><td><span class="pill p-p1">P1</span></td></tr>
+        <tr><td>README / metadata / sandbox / PDF</td><td>Required to not be DQ'd</td><td><span class="pill p-p1">P1</span></td></tr>
+        <tr><td>Cross-encoder, fairness audit</td><td>Low marginal</td><td><span class="pill p-p2">P2</span></td></tr>
+        <tr><td>Live LLM, GPU, fine-tuning, frameworks</td><td>Negative (illegal/over-eng)</td><td><span class="pill p-risk">Skip</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn"><b>Rule:</b> if an hour doesn't move top-k ordering, keep traps out, or prove those — it's P2 or skip.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> Win condition</h2>
+    <div class="callout good">
+      We're ready when: the <b>top-10 would make a real recruiter nod</b>, we have <b>≥2 hero candidates</b> keyword filters miss, <b>honeypot rate in top 100 = 0</b>, every pick has a <b>grounded reason</b>, the <b>baseline lift is quantified</b>, and <code>rank.py</code> <b>runs from a fresh clone in &lt;5 min.</b>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>06 · Opportunity · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

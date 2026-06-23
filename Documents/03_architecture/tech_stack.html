@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 · Tech Stack — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html" class="active">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">03 · Architecture › Tech Stack</span>
+    <h1>The stack, layer by layer</h1>
+    <p>Every tool, mapped to the architecture layer it serves. The north star: local, CPU, offline, reproducible — no hosted LLM or GPU anywhere in the ranking pipeline.</p>
+    <div class="crumbs"><a href="architecture.html" style="color:#c7d2fe">← back to Architecture</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="grid g4">
+      <div class="stat t-teal"><div class="num">0</div><div class="lbl">GPUs used</div></div>
+      <div class="stat t-red"><div class="num">0</div><div class="lbl">LLM calls at rank time</div></div>
+      <div class="stat t-green"><div class="num">$0</div><div class="lbl">API cost to rank 100K</div></div>
+      <div class="stat"><div class="num">&lt;5 min</div><div class="lbl">CPU, offline</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span> Tech stack — layer by layer</h2>
+
+    <div class="card" style="border-left:5px solid var(--teal)">
+      <h3>Layer 0 · Data</h3>
+      <p><span class="pill p-p1">Python 3.11+</span> <span class="pill p-p1">Polars</span> <span class="pill p-p1">orjson / streaming json</span> <span class="pill p-p1">Pydantic v2</span></p>
+      <p class="muted" style="margin:0">Stream-read 487 MB JSONL, validate against the schema, quarantine bad rows.</p>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--brand)">
+      <h3>Layer 1 · Offline indexing + JD understanding</h3>
+      <p><span class="pill p-p0">local embedding model (bge-small / MiniLM, 384-dim, CPU)</span> <span class="pill p-p0">bm25s (build)</span> <span class="pill p-p1">Polars (features)</span> <span class="pill p-p1">Pydantic (RoleSpec)</span></p>
+      <p class="muted" style="margin:0">→ artifacts: <code>features.parquet · V.npy · bm25.pkl · role_spec.json · q.npy</code> (slow OK — offline).</p>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--brand2)">
+      <h3>Layer 2 · Online cascade (rank.py)</h3>
+      <p><span class="pill p-p0">NumPy (dense cosine)</span> <span class="pill p-p0">bm25s (query)</span> <span class="pill p-p0">RRF (custom)</span> <span class="pill p-p1">weighted scorer · Tier-A</span> <span class="pill p-p1">LightGBM LambdaMART · Tier-B</span></p>
+      <p class="muted" style="margin:0">Pure CPU arithmetic + lookups → top-100 in seconds, no network.</p>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--sky)">
+      <h3>Layer 3 · Explainability</h3>
+      <p><span class="pill p-p1">score decomposition (custom)</span> <span class="pill p-p1">extractive nearest-evidence (NumPy)</span> <span class="pill p-p1">TreeSHAP (LightGBM pred_contrib)</span> <span class="pill p-p1">template NLG (custom)</span></p>
+      <p class="muted" style="margin:0">Non-LLM, faithful by construction — can't hallucinate.</p>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--amber)">
+      <h3>Layer 4 · Evaluation harness <span class="muted" style="font-size:12px">(offline / dev-only)</span></h3>
+      <p><span class="pill p-p1">custom NDCG / MAP / MRR</span> <span class="pill p-p1">scikit-learn</span> <span class="pill p-p2">LLM-as-judge (offline pseudo-labels)</span> <span class="pill p-p2">matplotlib (lift chart)</span> <span class="pill p-p2">keyword baseline (custom)</span></p>
+      <p class="muted" style="margin:0">Label-free triangulation; none of this runs at rank time.</p>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--green)">
+      <h3>Layer 5 · Delivery</h3>
+      <p><span class="pill p-p1">uv (+ lockfile)</span> <span class="pill p-p1">Docker</span> <span class="pill p-p1">fixed seeds</span> <span class="pill p-p2">pytest · ruff</span> <span class="pill p-p2">HuggingFace Spaces / Colab</span></p>
+      <p class="muted" style="margin:0">One-command, byte-exact, reproducible-anywhere delivery.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Where each tool runs — offline vs online</h2>
+    <div class="grid g2">
+      <div class="lane offline" style="margin:0">
+        <div class="lane-title">⚙ Offline · build_artifacts.py · no time cap</div>
+        <p>Polars · local embedding model · bm25s (build) · LightGBM (train) · LLM-judge (eval)</p>
+        <p class="muted" style="margin:0;font-size:13px">Network &amp; GPU allowed by rule — we still avoid them for clean reproduction.</p>
+      </div>
+      <div class="lane online" style="margin:0">
+        <div class="lane-title">⚡ Online · rank.py · ≤5 min · CPU · no net</div>
+        <p>NumPy · bm25s (query) · trained tree / weights · Pydantic</p>
+        <p class="muted" style="margin:0;font-size:13px">The stack shrinks to arithmetic + lookups → trivially inside budget.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> What we deliberately DON'T use</h2>
+    <table>
+      <thead><tr><th>Not using</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>OpenAI / hosted LLM at rank time</td><td>banned by rules; doesn't scale (JD's own point)</td></tr>
+        <tr><td>GPU</td><td>banned at ranking; not needed (small CPU model handles 100K offline)</td></tr>
+        <tr><td>Postgres / pgvector</td><td>infra overkill; breaks clean offline reproduction</td></tr>
+        <tr><td>FAISS / HNSW / ANN</td><td>unnecessary at 100K; adds approximation + infra</td></tr>
+        <tr><td>LangChain / agent frameworks</td><td>hides control flow; JD penalizes framework glue</td></tr>
+        <tr><td>Fine-tuning</td><td>no labels, no time, high risk</td></tr>
+        <tr><td>React / FastAPI at rank time</td><td>deliverable is a CSV; a tiny sandbox demo suffices</td></tr>
+      </tbody>
+    </table>
+    <div class="callout good">Everything is <b>local, CPU, offline, reproducible</b> — a judge with no keys, no GPU, no internet can re-run the entire pipeline.</div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>03 · Architecture › Tech Stack · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

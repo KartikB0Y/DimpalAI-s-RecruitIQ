@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 · Expectation &amp; Progress Tracker — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html" class="active">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">08 · Trackers</span>
+    <h1>Expectation &amp; Progress Tracker</h1>
+    <p>One dashboard to answer "are we on track to win?" — evaluators' rubric + Kartik's goals + build progress.</p>
+    <div class="crumbs">Last updated: June 23, 2026 (Day 1 — planning complete, build not started)</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> Readiness</h2>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span><b>Overall readiness</b></span><span class="kpi">0 / 19 · 0%</span></div>
+      <div class="gauge"><i style="width:0%"></i></div>
+      <div class="grid g4" style="margin-top:16px">
+        <div class="stat"><div class="num">0 / 13</div><div class="lbl">evaluator expectations met</div></div>
+        <div class="stat t-teal"><div class="num">0 / 6</div><div class="lbl">personal goals met</div></div>
+        <div class="stat t-amber"><div class="num">Day 1</div><div class="lbl">of 5 (Jun 23)</div></div>
+        <div class="stat t-red"><div class="num">Jun 28</div><div class="lbl">submission deadline</div></div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px">Legend: <span class="pill p-done">✅ done</span> <span class="pill p-doing">🟡 in progress</span> <span class="pill p-todo">⬜ not started</span> <span class="pill p-risk">⚠️ at risk</span></p>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Evaluator expectations</h2>
+    <table>
+      <thead><tr><th>#</th><th>Expectation</th><th>Stage</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>E1</td><td>CSV passes format validator</td><td>1</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E2</td><td>Strong <b>NDCG@10</b> (50% of score)</td><td>2</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E3</td><td>Strong NDCG@50 (30%)</td><td>2</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E4</td><td>Good MAP / P@10 (20%)</td><td>2</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E5</td><td>rank.py reproduces in &lt;5 min, CPU, no net, ≤16 GB</td><td>3</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E6</td><td><b>Honeypot rate in top 100 ≤ 10%</b> (target 0)</td><td>3</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E7</td><td>GitHub repo present, reachable, real code</td><td>3/4</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E8</td><td>Sandbox link runs on ≤100-candidate sample</td><td>1/3</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E9</td><td>Reasoning passes 6 Stage-4 checks</td><td>4</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E10</td><td>Git history shows real iteration</td><td>4</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E11</td><td>Methodology deck → PDF</td><td>4</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E12</td><td>Can defend the architecture</td><td>5</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>E13</td><td>submission_metadata.yaml + portal metadata</td><td>1</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Kartik's personal goals</h2>
+    <table>
+      <thead><tr><th>#</th><th>Goal</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>G1</td><td>Submit complete valid entry before Jun 28</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>G2</td><td>Understand my own system end-to-end</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>G3</td><td>Learn hybrid retrieval + ranking + eval</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>G4</td><td>Portfolio-worthy GitHub repo</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>G5</td><td>Get seen by the Redrob team</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>G6</td><td>No burnout; submit Jun 28 morning</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> Build components</h2>
+    <table>
+      <thead><tr><th>Component</th><th>Priority</th><th>Day</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Repo scaffold + deps (uv)</td><td><span class="pill p-p0">P0</span></td><td>1</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Ingest + normalize 100k</td><td><span class="pill p-p0">P0</span></td><td>1</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Feature engineering</td><td><span class="pill p-p0">P0</span></td><td>1</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Honeypot / consistency flags</td><td><span class="pill p-p0">P0</span></td><td>1</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Naive scorer → first valid CSV</td><td><span class="pill p-p0">P0</span></td><td>1</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Profile passages + local embeddings</td><td><span class="pill p-p0">P0</span></td><td>2</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>BM25 + hybrid retrieval (RRF)</td><td><span class="pill p-p0">P0</span></td><td>2</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Multi-signal scoring + multiplier + penalties</td><td><span class="pill p-p0">P0</span></td><td>2</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Local eval harness (NDCG/MAP/P@k)</td><td><span class="pill p-p0">P0</span></td><td>3</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Honeypot-rate self-check</td><td><span class="pill p-p0">P0</span></td><td>3</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Weight tuning + ablations</td><td><span class="pill p-p1">P1</span></td><td>3</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Deterministic reasoning</td><td><span class="pill p-p1">P1</span></td><td>4</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Hero examples + baseline lift chart</td><td><span class="pill p-p1">P1</span></td><td>4</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Fresh-clone timed run (&lt;5 min)</td><td><span class="pill p-p0">P0</span></td><td>5</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>README + metadata.yaml</td><td><span class="pill p-p1">P1</span></td><td>5</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Sandbox link (HF/Colab)</td><td><span class="pill p-p1">P1</span></td><td>5</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Methodology deck → PDF</td><td><span class="pill p-p1">P1</span></td><td>5</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>Final validate + submit</td><td><span class="pill p-p0">P0</span></td><td>Jun 28</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> Submission checklist (run before each of max 3 submissions)</h2>
+    <div class="grid g2">
+      <div class="card"><h3>A · Format (auto-reject)</h3><ul class="check">
+        <li>File is <code>&lt;team_id&gt;.csv</code>, UTF-8</li>
+        <li>Header exactly <code>candidate_id,rank,score,reasoning</code></li>
+        <li>Exactly 100 data rows; ranks 1–100 each once</li>
+        <li>Each candidate_id unique &amp; exists in candidates.jsonl</li>
+        <li>score non-increasing; ties by candidate_id asc</li>
+        <li><code>validate_submission.py</code> prints "Submission is valid."</li>
+      </ul></div>
+      <div class="card"><h3>C · DQ guards</h3><ul class="check">
+        <li><b>Honeypot rate in top 100 = 0</b></li>
+        <li>rank.py runs &lt;5 min, CPU, no net, ≤16 GB (fresh clone)</li>
+        <li>Pre-computation documented</li>
+        <li>Repo reachable; README has single reproduce command</li>
+        <li>Sandbox link works on ≤100-candidate sample</li>
+      </ul></div>
+      <div class="card"><h3>B · Quality</h3><ul class="check">
+        <li>Top-10 would make a real recruiter nod</li>
+        <li>Local NDCG@10/@50, MAP, P@10 recorded</li>
+        <li>No keyword-stuffer in the top ~20</li>
+        <li>≥2 hero candidates ranked highly, with evidence</li>
+      </ul></div>
+      <div class="card"><h3>D · Review readiness</h3><ul class="check">
+        <li>10 random reasonings pass the 6 checks</li>
+        <li>Git history shows real iteration</li>
+        <li>submission_metadata.yaml filled</li>
+        <li>Methodology deck → PDF attached</li>
+        <li>Every design choice explainable from memory</li>
+      </ul></div>
+    </div>
+    <div class="callout good">When A–D are all ✅ and honeypot rate is confirmed 0 → <b>submit</b>, then update this tracker.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span> Decision log (for the Stage-5 interview)</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Decision</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Jun 23</td><td>No live LLM at rank time</td><td>Rules (no net, 5 min) + JD says it won't scale</td></tr>
+        <tr><td>Jun 23</td><td>Local embeddings + flat-file artifacts</td><td>Reproducible; fits CPU/offline budget</td></tr>
+        <tr><td>Jun 23</td><td>Behavioral signals as a multiplier, not additive</td><td>Matches redrob_signals_doc; a ghost can't be hired</td></tr>
+        <tr><td>Jun 23</td><td>Honeypot consistency filter from Day 1</td><td>DQ guard (&gt;10% in top 100 = disqualified)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>08 · Trackers · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

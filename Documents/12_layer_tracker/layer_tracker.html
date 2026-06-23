@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 · Layer Tracker — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html" class="active">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">12 · Layer Tracker</span>
+    <h1>Per-layer status + the decision you'll defend</h1>
+    <p>The 6 architecture layers. Each shows its build status, the one decision we locked, the key risk, and "done" — the "locked decision" column doubles as your Stage-5 interview answer.</p>
+    <div class="crumbs">Last updated: June 23, 2026 · Day 0</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The six layers</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Locked decision (defend this)</th><th>Key risk</th><th>Done when…</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>0 · Data</b></td><td>Stream 487 MB JSONL, validate schema, quarantine bad rows</td><td>encoding / missing fields</td><td>100k loaded, 0 crashes</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td><b>1 · Offline index + JD</b></td><td>Precompute features + <b>local CPU embeddings</b> + BM25; JD → RoleSpec + query vector</td><td>embed step slow (offline OK)</td><td>artifacts reload</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td><b>2 · Online cascade</b></td><td>L0 dense+BM25 → <b>RRF</b>; L2 <b>Tier-A weighted</b> / <b>Tier-B LambdaMART</b>; L3 honeypot guard</td><td>runtime &gt; 5 min</td><td>top-100 &lt;5 min CPU</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td><b>3 · Explainability</b></td><td><b>Non-LLM extractive</b> — decomposition + nearest-evidence sentence; TreeSHAP for Tier-B</td><td>reads robotic</td><td>6 Stage-4 checks pass</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td><b>4 · Eval harness</b></td><td><b>Triangulated, label-free</b> — rule-gold + LLM-judge + anchors + baseline; NDCG/MAP/MRR</td><td>overfit to the judge</td><td>metrics + ablations</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td><b>5 · Delivery</b></td><td>Commit artifacts + Dockerfile + 1-command repro + seeds; sandbox; ≤10-slide deck</td><td>non-reproducible</td><td>fresh-clone green</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Why each decision — the 30-second interview answers</h2>
+    <div class="grid g2">
+      <div class="card"><h3>L1 · local embeddings, not OpenAI</h3><p class="muted">Reproducible (no key/net) and it's the latency-quality discipline the JD tests.</p></div>
+      <div class="card"><h3>L0 · brute-force NumPy, not FAISS</h3><p class="muted">At 100K a full matvec is milliseconds; ANN adds error + infra for zero benefit. Knowing when <i>not</i> to reach for the heavy tool is the senior signal.</p></div>
+      <div class="card"><h3>L2 · behavioral as a multiplier</h3><p class="muted">A perfect-on-paper ghost who can't be reached isn't hireable; the signals doc frames it as a modifier.</p></div>
+      <div class="card"><h3>L3 · non-LLM explanation</h3><p class="muted">The explanation is the score decomposition + the candidate's own words → faithful by construction, can't hallucinate.</p></div>
+      <div class="card"><h3>L4 · triangulated eval</h3><p class="muted">No labels → trust only what independent proxies agree on; hard trap rules don't depend on any proxy.</p></div>
+      <div class="card"><h3>L5 · committed artifacts + Dockerfile</h3><p class="muted">Makes Stage-3 reproduction one command, impossible to fail on environment.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Build components</h2>
+    <div class="card">
+      <ul class="check">
+        <li>ingest · features · honeypot flags · passages · embeddings · BM25</li>
+        <li>RoleSpec + query vector · retrieve+RRF · Tier-A scorer · Tier-B LambdaMART</li>
+        <li>honeypot guard · reasoning (extractive) · TreeSHAP · eval harness · pseudo-labels</li>
+        <li>keyword baseline + lift · Dockerfile · sandbox · README/metadata · deck</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>12 · Layer Tracker · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

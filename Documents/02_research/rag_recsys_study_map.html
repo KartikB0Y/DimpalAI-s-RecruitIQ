@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DimpalAI Recruit IQ — Targeted Study Map</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161c24; --panel2:#1d252f; --ink:#e7edf3; --muted:#9fb0c0;
+    --rag:#4aa3ff; --recsys:#ffb454; --glue:#5fd0a0; --line:#2a3543; --accent:#c792ea;
+    --chip:#222c38;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:16px}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 80px}
+  header.hero{border:1px solid var(--line);border-radius:16px;padding:28px;
+    background:linear-gradient(135deg,#161c24,#11171e);margin-bottom:26px}
+  h1{margin:0 0 6px;font-size:27px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .split{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .meter{flex:1;min-width:240px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel2)}
+  .meter b{font-size:15px}
+  .bar{height:8px;border-radius:6px;margin-top:10px;background:#0c1116;overflow:hidden}
+  .bar i{display:block;height:100%}
+  .b70 i{width:70%;background:var(--rag)}
+  .b30 i{width:30%;background:var(--recsys)}
+  h2{margin:34px 0 6px;font-size:21px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:12px;height:12px;border-radius:50%}
+  .lead{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+  .card{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--panel);overflow:hidden}
+  details summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;
+    justify-content:space-between;align-items:center;gap:10px}
+  details summary::-webkit-details-marker{display:none}
+  details summary .tag{font-size:11.5px;color:var(--muted);font-weight:500;border:1px solid var(--line);
+    padding:2px 8px;border-radius:20px;white-space:nowrap}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .body{padding:14px 16px;font-size:14.7px}
+  .body p{margin:0 0 10px}
+  .row{display:flex;gap:10px;margin:8px 0}
+  .row .k{min-width:96px;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
+  .row .v{flex:1}
+  .stage{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:6px;
+    padding:1px 7px;font-size:12.5px;color:var(--rag);margin:1px 2px}
+  code{background:#0c1116;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;color:#e6d6ff}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:11px;height:11px;border-radius:50%}
+  table.map{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.8px}
+  table.map th,table.map td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  table.map th{background:var(--panel2);color:var(--muted);font-weight:600}
+  .seq{counter-reset:step;list-style:none;padding:0;margin:8px 0}
+  .seq li{counter-increment:step;border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 50px;
+    position:relative;margin:8px 0;background:var(--panel)}
+  .seq li::before{content:counter(step);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;
+    background:var(--accent);color:#1a1020;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .check{margin:6px 0;padding-left:24px;position:relative;font-size:14px}
+  .check::before{content:"\2713";position:absolute;left:0;color:var(--glue);font-weight:700}
+  .pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:20px;font-weight:600}
+  .p-core{background:rgba(74,163,255,.15);color:var(--rag);border:1px solid rgba(74,163,255,.4)}
+  .p-mid{background:rgba(255,180,84,.13);color:var(--recsys);border:1px solid rgba(255,180,84,.4)}
+  .res{font-size:13.6px;color:var(--muted)}
+  .res b{color:var(--ink)}
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px}
+  a{color:var(--rag);text-decoration:none}
+  .note{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>DimpalAI Recruit IQ — Targeted Study Map</h1>
+  <div class="sub">Exactly what to learn to win Track 1 (Intelligent Candidate Discovery), and nothing you don't need. Built around the §2 pipeline in the Architecture Blueprint.</div>
+  <div class="split">
+    <div class="meter"><b style="color:var(--rag)">~70% — Advanced RAG</b><div>The retrieval &amp; ranking backbone. This is the part you were worried about, and it's the bigger half.</div><div class="bar b70"><i></i></div></div>
+    <div class="meter"><b style="color:var(--recsys)">~30% — Recommender / Learning-to-Rank</b><div>The multi-signal scoring brain a RAG course won't fully teach.</div><div class="bar b30"><i></i></div></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--rag)"></i> RAG backbone</span>
+    <span><i style="background:var(--recsys)"></i> RecSys / LTR</span>
+    <span><i style="background:var(--glue)"></i> The glue</span>
+    <span><span class="pill p-core">CORE</span> highest leverage</span>
+  </div>
+</header>
+
+<div class="note"><b>How to read this:</b> Each concept says <i>what it is</i>, <i>why it matters for our system</i>, which <span class="stage">pipeline stage</span> it powers, and <i>the bar you're aiming for</i> ("you've got it when…"). Click any row to expand. Don't memorize — aim to be able to <b>explain the trade-off out loud</b>, because that's literally a judging axis (methodology clarity).</div>
+
+<h2><span class="dot" style="background:#fff"></span>The mental model first</h2>
+<p class="lead">Our system is a <b>cascade ranker</b>: cheap recall-heavy retrieval narrows millions → ~100, then progressively more expensive precision steps narrow ~100 → ~25 → final shortlist, with a grounded "why" attached. Every skill below plugs into one box of that flow.</p>
+<table class="map">
+  <tr><th>Pipeline stage (Blueprint §2/§3)</th><th>What you need to know</th><th>Bucket</th></tr>
+  <tr><td>Stage 1 — Feature engineering</td><td>Turn raw profile data into named, scoreable signals</td><td><span class="pill p-mid">RecSys</span></td></tr>
+  <tr><td>Stage 2 — Representation + embeddings</td><td>What text to embed; bi-encoders; vector index (pgvector/HNSW)</td><td><span class="pill p-core">RAG</span></td></tr>
+  <tr><td>Stage 3 — JD understanding</td><td>Query understanding: JD → structured RoleSpec</td><td><span class="pill p-core">RAG</span></td></tr>
+  <tr><td>Stage 4 — Hybrid retrieval</td><td>Dense + sparse (BM25) + RRF fusion → recall</td><td><span class="pill p-core">RAG</span></td></tr>
+  <tr><td>Stage 5 — Scoring + rerank</td><td>Weighted multi-signal score + cross-encoder rerank → precision</td><td><span class="pill p-mid">RecSys</span> + <span class="pill p-core">RAG</span></td></tr>
+  <tr><td>Stage 6 — Grounded reasoning</td><td>Faithful, cited rationale; anti-hallucination</td><td><span class="pill p-core">RAG</span></td></tr>
+  <tr><td>Eval harness</td><td>Ranking metrics + LLM-as-judge + baseline lift</td><td><span class="pill p-core">RAG</span> + <span class="pill p-mid">RecSys</span></td></tr>
+</table>
+
+<!-- ============ PART A ============ -->
+<h2><span class="dot" style="background:var(--rag)"></span>Part A — The ~70%: Advanced RAG backbone</h2>
+<p class="lead">Retrieval and ranking. If you nail this section, the "ranking quality" axis is largely handled.</p>
+
+<div class="card"><details><summary><span>A1 · Embeddings &amp; bi-encoders</span><span class="tag">Stage 2 · CORE</span></summary>
+<div class="body">
+  <p><b>What:</b> A model maps text → a vector so that similar meaning ⇒ nearby vectors (cosine similarity). "Bi-encoder" = JD and candidate are embedded <i>separately</i>, so candidate vectors can be precomputed once.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">This is how we catch the candidate who says "built RAG pipelines" when the JD says "LLM retrieval systems" — semantic, not keyword. We use <code>text-embedding-3-large</code> @1536d.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can explain bi-encoder vs cross-encoder, why we precompute candidate embeddings, and why dimension count matters for the index.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>A2 · What you embed (representation)</span><span class="tag">Stage 2 · CORE</span></summary>
+<div class="body">
+  <p><b>What:</b> The <i>text you feed the embedder</i> decides retrieval quality. A clean, normalized passage beats raw concatenated fields. (This was Batch-1 Q1.)</p>
+  <div class="row"><div class="k">Why here</div><div class="v">Our call: a deterministic <b>template-based profile passage</b> per candidate — reproducible, free, no hallucination. Optional Claude enrichment only if eval shows a gap.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can argue why "garbage in → garbage embeddings," and why template &gt; raw &gt; (sometimes) LLM-summary for production.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>A3 · Sparse / lexical retrieval (BM25)</span><span class="tag">Stage 4 · CORE</span></summary>
+<div class="body">
+  <p><b>What:</b> Classic keyword scoring (TF-IDF's smarter cousin). Exact-token matching with term weighting. We use <code>bm25s</code> in-process.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">Dense embeddings <i>blur</i> exact tokens (a specific cert, tool, or version). BM25 nails those. We're not anti-keyword — we're anti <i>keyword-only</i>.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can say when BM25 beats embeddings and vice-versa, and why we run both.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>A4 · Hybrid search + RRF fusion</span><span class="tag">Stage 4 · CORE ★</span></summary>
+<div class="body">
+  <p><b>What:</b> Run dense + sparse, then merge their ranked lists. <b>Reciprocal Rank Fusion (RRF)</b> combines by rank position — robust, parameter-light, no score-scale calibration needed.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">This is the heart of Stage 4 and the most directly "winning" RAG skill. Hybrid recall is why no good candidate gets silently dropped.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can write the RRF formula from memory (<code>score = Σ 1/(k + rank_i)</code>) and explain why rank-fusion beats naively averaging raw scores.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>A5 · Query understanding &amp; transformation</span><span class="tag">Stage 3 · CORE</span></summary>
+<div class="body">
+  <p><b>What:</b> Improving the <i>query</i> before retrieval — rewriting, expansion, decomposition, HyDE (generate a hypothetical answer and embed that). For us, the "query" is the job description.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">Stage 3 = Claude turns a messy JD into a structured <code>RoleSpec</code> (must-haves, seniority, implicit needs, role-aware weights). That IS query understanding.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can name 3 query-transformation techniques and explain why a structured RoleSpec retrieves better than embedding the raw JD blob.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>A6 · Reranking (cross-encoders)</span><span class="tag">Stage 5 · CORE ★</span></summary>
+<div class="body">
+  <p><b>What:</b> A cross-encoder reads (query, candidate) <i>together</i> and outputs a precise relevance score. Slow, so you only run it on the ~100 survivors of retrieval. We use <code>bge-reranker-v2-m3</code>.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">This is the "precision pass" that fixes the top of the list — exactly where judges look. The two-stage retrieve→rerank cascade is <i>the</i> production pattern.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can explain why cross-encoders are accurate but un-scalable, and why we don't just cross-encode all candidates.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>A7 · Grounding, faithfulness &amp; citations</span><span class="tag">Stage 6 · CORE ★</span></summary>
+<div class="body">
+  <p><b>What:</b> Making the LLM's text provably traceable to source evidence, with zero invented facts. Includes citation, context-injection, and faithfulness checks.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">This is our <b>explainability wedge</b>. Claude writes each candidate's "why," grounded strictly on retrieved fields, with an anti-hallucination gate. A fabricated credential in a hiring tool = instant loss of trust.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can describe how to force grounding (context-only prompting, structured evidence, verification) and how you'd detect a hallucinated rationale.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>A8 · Retrieval &amp; ranking evaluation</span><span class="tag">Eval · CORE ★</span></summary>
+<div class="body">
+  <p><b>What:</b> Measuring ranking quality: <b>Precision@k, Recall@k, MRR, nDCG, MAP</b>; plus RAG-specific context-precision/recall (e.g., via Ragas). nDCG is the big one for ranked lists.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">"Ranking quality" is a judged axis. We prove it with these metrics + a keyword-baseline lift chart. Numbers beat vibes in the deck.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can explain nDCG intuitively (rewards putting the right people <i>near the top</i>) and why we evaluate even without perfect ground-truth labels.</div></div>
+</div></details></div>
+
+<!-- ============ PART B ============ -->
+<h2><span class="dot" style="background:var(--recsys)"></span>Part B — The ~30%: Recommender systems / Learning-to-Rank</h2>
+<p class="lead">The scoring brain. A RAG course teaches retrieval; this teaches how to <i>combine many signals into one defensible ranking</i>. You don't need to train a model — you need the vocabulary and the patterns.</p>
+
+<div class="card"><details><summary><span>B1 · Feature engineering for ranking</span><span class="tag">Stage 1 · CORE ★</span></summary>
+<div class="body">
+  <p><b>What:</b> Turning raw profile data into named numeric signals: relevant years, inferred seniority, skill coverage, career trajectory, tenure stability, activity recency, domain match.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">Felix's #1 tip: "the signals in the data tell you more than any architecture decision." This is where you win or lose, and where named features make explainability possible.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">Given a raw candidate row, you can list 8–10 signals you'd derive and why each predicts fit.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>B2 · Scoring functions &amp; weighted aggregation</span><span class="tag">Stage 5 · CORE</span></summary>
+<div class="body">
+  <p><b>What:</b> Combining sub-scores into one number: weighted sums, normalization to [0,1], handling missing signals, monotonic transforms. Our FitScore = Σ weightₖ·subscoreₖ.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">A transparent weighted score is <i>explainable by construction</i> (you can show each signal's contribution) — unlike a black-box model. Weights are role-aware (Batch-1 Q4: Claude proposes, we clamp).</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can explain why we normalize sub-scores, and how a weighted-sum gives a free "score breakdown" for the UI.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>B3 · Learning-to-Rank paradigms</span><span class="tag">context</span></summary>
+<div class="body">
+  <p><b>What:</b> The three ways ML ranks lists: <b>pointwise</b> (score each item), <b>pairwise</b> (which of two is better — RankNet), <b>listwise</b> (optimize the whole list — LambdaMART, ListNet).</p>
+  <div class="row"><div class="k">Why here</div><div class="v">We're mostly <i>pointwise</i> (score then sort) + a cross-encoder. You need this vocabulary to (a) defend your choice and (b) know what you'd do with labels. LambdaMART/LightGBM-rank is the classic if a ground-truth ranking exists.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can define pointwise/pairwise/listwise in one sentence each and say which we use and why.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>B4 · Cold-start &amp; sparse profiles</span><span class="tag">Stage 1/5</span></summary>
+<div class="body">
+  <p><b>What:</b> Ranking candidates with thin data (few skills, short history) fairly — null-aware features, confidence weighting, fallbacks.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">Real data is messy; a great candidate with a sparse profile shouldn't be auto-buried. Absence of a signal ≠ negative signal.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can describe how to score a candidate with 60% of fields missing without unfairly tanking them.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>B5 · Calibration across queries</span><span class="tag">Stage 5</span></summary>
+<div class="body">
+  <p><b>What:</b> Making scores comparable across different JDs (a 0.8 should mean the same "good" regardless of role). Score normalization / calibration.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">Nice-to-have polish; matters if we ever rank against multiple JDs. Lower priority than B1/B2.</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You understand why raw scores from different JDs aren't directly comparable.</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>B6 · Fairness in ranking</span><span class="tag">Audit · differentiator</span></summary>
+<div class="body">
+  <p><b>What:</b> Detecting and reducing systematic bias in ranked outputs (e.g., proxies for gender, college tier, location). Concepts: exposure/representation parity, proxy features.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">A hiring-AI company is acutely bias-sensitive. Most teams ignore it — a light fairness audit is cheap differentiation + risk reduction, and on-thesis for "AI for how India actually hires."</div></div>
+  <div class="row"><div class="k">Got it when</div><div class="v">You can name 3 proxy features to avoid and one simple distribution check to flag skew.</div></div>
+</div></details></div>
+
+<!-- ============ PART C ============ -->
+<h2><span class="dot" style="background:var(--glue)"></span>Part C — The glue (ties it together for THIS challenge)</h2>
+
+<div class="card"><details><summary><span>C1 · Explainability = score decomposition + grounded narrative</span><span class="tag">Stage 5+6 · CORE ★</span></summary>
+<div class="body">
+  <p><b>What:</b> Two layers: the <i>numeric</i> "why" (each signal's contribution) and the <i>narrated</i> "why" (Claude's plain-English, evidence-linked rationale). They must agree.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">This is the most-repeated judging criterion and our single biggest edge. It's where RAG (grounding) meets RecSys (transparent scoring).</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>C2 · LLM structured outputs &amp; prompt design</span><span class="tag">Stage 3/6 · CORE</span></summary>
+<div class="body">
+  <p><b>What:</b> Forcing the LLM to return schema-valid objects (Claude tool-use → Pydantic), plus prompt patterns for parsing and grounded generation.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">RoleSpec parsing and rationale generation both depend on reliable structured output. This is its own upcoming doc (the Prompt Design file).</div></div>
+</div></details></div>
+
+<div class="card"><details><summary><span>C3 · Evaluation without ground-truth labels</span><span class="tag">Eval · CORE ★</span></summary>
+<div class="body">
+  <p><b>What:</b> Triangulating quality when no "correct" ranking exists: <b>keyword-baseline lift</b>, <b>LLM-as-judge</b> (a different model scores fit), <b>synthetic ground truth</b> (inject obvious fits/non-fits), ablations, stability.</p>
+  <div class="row"><div class="k">Why here</div><div class="v">The dataset almost certainly has no labels. This is how we still produce credible numbers — and the baseline-lift chart is the deck's money slide.</div></div>
+</div></details></div>
+
+<!-- ============ STUDY SEQUENCE ============ -->
+<h2><span class="dot" style="background:var(--accent)"></span>Suggested study sequence</h2>
+<p class="lead">Ordered for fastest path to "I can build and defend our pipeline." Do the RAG spine first (it's bigger and you're already enrolled), interleave the RecSys pieces.</p>
+<ol class="seq">
+  <li><b>Embeddings + vector search</b> (A1, A2) — get retrieval intuition and the pgvector/HNSW + dimensions detail.</li>
+  <li><b>Sparse + Hybrid + RRF</b> (A3, A4) — the core retrieval skill; implement a tiny hybrid search to feel it.</li>
+  <li><b>Query understanding</b> (A5) — map directly onto JD → RoleSpec.</li>
+  <li><b>Reranking</b> (A6) — add a cross-encoder; see the top-of-list precision jump.</li>
+  <li><b>Grounding + structured outputs</b> (A7, C2) — the explainability engine.</li>
+  <li><b>Evaluation</b> (A8, C3) — nDCG/MRR + LLM-as-judge + baseline lift.</li>
+  <li><b>Feature engineering + scoring</b> (B1, B2) — the RecSys brain; this is where data-time pays off.</li>
+  <li><b>LTR vocabulary + fairness + cold-start</b> (B3, B6, B4) — rounding-out concepts for defense and polish.</li>
+</ol>
+
+<!-- ============ MASTERY ============ -->
+<h2><span class="dot" style="background:#fff"></span>You're "ready" when you can…</h2>
+<div class="check">Whiteboard our §2 cascade end-to-end and justify each box.</div>
+<div class="check">Explain hybrid retrieval + RRF and why it beats keyword-only and dense-only.</div>
+<div class="check">Explain the retrieve → rerank → reason cascade and why each stage exists.</div>
+<div class="check">List the candidate features you'd engineer and why each predicts fit.</div>
+<div class="check">Describe how grounded rationales avoid hallucination — and how you'd test that.</div>
+<div class="check">Pick the right eval metrics with no labels and defend them to a judge.</div>
+
+<!-- ============ RESOURCES ============ -->
+<h2><span class="dot" style="background:var(--rag)"></span>Canonical references (stable, worth a bookmark)</h2>
+<div class="card"><div class="body res">
+  <p><b>Hybrid &amp; fusion:</b> Cormack et al. (2009), <i>Reciprocal Rank Fusion</i> · BM25: Robertson &amp; Zaragoza (2009), <i>The Probabilistic Relevance Framework</i>.</p>
+  <p><b>Dense retrieval:</b> Karpukhin et al. (2020), <i>Dense Passage Retrieval (DPR)</i> · Khattab &amp; Zaharia (2020), <i>ColBERT</i> (late interaction).</p>
+  <p><b>Embeddings / rerankers (libraries):</b> Sentence-Transformers — <span style="color:var(--ink)">sbert.net</span> (bi-encoders &amp; cross-encoders) · BGE / FlagEmbedding (BGE-M3, bge-reranker-v2-m3) · MTEB leaderboard for picking embedders.</p>
+  <p><b>Query transforms:</b> Gao et al. (2022), <i>HyDE</i> · the original RAG paper: Lewis et al. (2020).</p>
+  <p><b>Evaluation:</b> nDCG: Järvelin &amp; Kekäläinen (2002) · <b>Ragas</b> (docs.ragas.io) for RAG-style metrics · <code>trec_eval</code> / scikit-learn for nDCG/MAP.</p>
+  <p><b>Learning-to-Rank:</b> Liu (2009), <i>Learning to Rank for IR</i> · Burges, <i>RankNet / LambdaRank / LambdaMART</i> · LightGBM / XGBoost ranking objectives.</p>
+  <p><b>Infra:</b> pgvector (github.com/pgvector/pgvector) · Qdrant docs (qdrant.tech) for hybrid concepts.</p>
+  <p style="color:var(--muted);margin-top:6px">Pair these with your enrolled Advanced RAG course — the course gives hands-on; these give the canonical "why." Verify any live links before relying on them.</p>
+</div></div>
+
+<footer>
+  <b>Why this map wins:</b> Part A → the <span style="color:var(--rag)">ranking-quality</span> axis. Part C → the <span style="color:var(--glue)">explainability</span> axis. Doing the work cleanly (eval, reproducibility) → the <span style="color:var(--recsys)">methodology &amp; "build something real"</span> bars. Learn to <i>explain</i> each, and you're not just building the system — you're pitching it.
+  <br><br>DimpalAI Recruit IQ · Track 1 study companion · pairs with Files 01–05 in this folder.
+</footer>
+
+</div>
+</body>
+</html>

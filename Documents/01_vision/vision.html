@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 · Vision — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html" class="active">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">01 · Vision</span>
+    <h1>DimpalAI&nbsp;Recruit&nbsp;IQ</h1>
+    <p>One job. One hundred thousand people. The right hundred, in order — each with an honest reason.</p>
+    <div class="crumbs">India Runs · Track 1 — Intelligent Candidate Discovery · problem owned by Redrob (Red Rob AI)</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="grid g4">
+      <div class="stat"><div class="num">100,000</div><div class="lbl">candidates in the pool</div></div>
+      <div class="stat t-teal"><div class="num">Top 100</div><div class="lbl">ranked output we deliver</div></div>
+      <div class="stat t-amber"><div class="num">~5 days</div><div class="lbl">to the June 28 deadline</div></div>
+      <div class="stat t-green"><div class="num">3</div><div class="lbl">required deliverables</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span> The problem &amp; what we're building</h2>
+    <div class="card">
+      <p class="lead">Recruiters go through hundreds of profiles and still miss the right person — not because the talent isn't there, but because <b>keyword filters can't see what actually matters.</b> Type a title, get a list, and half the time the best person never shows up because their profile didn't use the exact words the filter wanted.</p>
+      <p style="margin:14px 0 0"><b>What we build:</b> an explainable ranking engine that reads one job description, looks at 100,000 candidates, and returns the 100 best-fit people — ranked best-first, each with a short, honest reason. It ranks by <b>fit and meaning</b>, not string-matching.</p>
+    </div>
+    <div class="callout info">
+      <b>The analogy that makes it click.</b> It's an exam where the question paper has 100,000 entries and only a few hundred are genuine fits — the rest are decoys and traps <i>on purpose</i>. The skill being tested: can you find the few right answers hidden in a sea of wrong ones, without getting fooled?
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> How it works (the flow)</h2>
+    <div class="card">
+      <div class="flow">
+        <div class="grid g2" style="width:100%;max-width:680px;gap:14px">
+          <div class="node in">The Job — 1 JD<small>Senior AI Engineer @ Redrob (Pune/Noida)</small></div>
+          <div class="node in">The Data — 100,000 candidates<small>career history · skills · behavioral signals</small></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="node">Understand the role<small>what it truly needs — not just keywords</small></div>
+        <div class="arrow"></div>
+        <div class="node">Score every candidate<small>verified skills · career history · seniority · behavior</small></div>
+        <div class="arrow"></div>
+        <div class="node danger">Remove the traps<small>honeypots · keyword-stuffers · inactive ghosts</small></div>
+        <div class="arrow"></div>
+        <div class="node">Sort → take top 100 → write a reason for each</div>
+        <div class="arrow"></div>
+        <div class="node out">submission.csv<small>candidate_id · rank · score · reasoning</small></div>
+      </div>
+      <div class="callout warn" style="margin-bottom:0">
+        <b>Important:</b> the "AI" here is our own <b>offline scoring program</b> (fast math + rules + pre-computed meaning vectors) — <i>not</i> a live ChatGPT/Claude call per candidate. The rules require it to run offline, on CPU, in under 5 minutes. (See <a href="../03_architecture/architecture.html">03 · Architecture</a>.)
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> What we must deliver</h2>
+    <div class="grid g3">
+      <div class="card"><h3>① GitHub repo</h3><p class="muted">Clean, complete, working code that reproduces the ranking with one command.</p></div>
+      <div class="card"><h3>② Methodology deck → PDF</h3><p class="muted">What we built, why we built it that way, and how it works.</p></div>
+      <div class="card"><h3>③ Ranked output file</h3><p class="muted"><code>submission.csv</code> — top 100, exact format.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> Key dates (2026)</h2>
+    <div class="timeline">
+      <div class="tl"><div class="day">Jun 8</div><div class="date">registrations</div><div class="what">closed ✔</div></div>
+      <div class="tl" style="border-top-color:var(--red)"><div class="day" style="color:var(--red)">Jun 28</div><div class="date">our target</div><div class="what"><b>SUBMISSION DEADLINE</b></div></div>
+      <div class="tl"><div class="day">Jul 2</div><div class="date">evaluation</div><div class="what">begins</div></div>
+      <div class="tl"><div class="day">Jul 3</div><div class="date">evaluation</div><div class="what">closes</div></div>
+      <div class="tl"><div class="day">Jul 16</div><div class="date">grand finale</div><div class="what">virtual</div></div>
+      <div class="tl"><div class="day">Jul 22</div><div class="date">results</div><div class="what">announced</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> Success, in one sentence</h2>
+    <div class="callout good">
+      A recruiter would nod at our top 10, our system surfaces ≥2 great fits a keyword filter would bury, <b>zero honeypots</b> reach the top, every pick has an honest grounded reason, and the whole thing runs offline on a laptop in <b>under 5 minutes</b>.
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>01 · Vision · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

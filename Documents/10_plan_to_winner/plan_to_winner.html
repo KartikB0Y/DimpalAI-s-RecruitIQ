@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 · Plan to Winner — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html" class="active">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">10 · Plan to Winner ⭐</span>
+    <h1>Are we on track to win?</h1>
+    <p>The master dashboard. It rolls up the whole effort — win condition, scored axes, milestone gates, and every sub-tracker. When this is all green, we submit.</p>
+    <div class="crumbs">Last updated: June 23, 2026 · Day 0 — planning complete, build not started</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> Overall readiness</h2>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span><b>Path to win</b></span><span class="kpi">0 / 25 · 0%</span></div>
+      <div class="gauge"><i style="width:0%"></i></div>
+      <div class="grid g4" style="margin-top:16px">
+        <div class="stat"><div class="num">0 / 6</div><div class="lbl">milestone gates passed</div></div>
+        <div class="stat t-teal"><div class="num">0 / 5</div><div class="lbl">scored surfaces ready</div></div>
+        <div class="stat t-red"><div class="num">0 / 8</div><div class="lbl">DQ guards green</div></div>
+        <div class="stat t-amber"><div class="num">0 / 6</div><div class="lbl">build layers done</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> The win condition</h2>
+    <div class="callout good">
+      Top-10 a real recruiter would nod at · <b>≥2 hero candidates</b> keyword filters bury · <b>honeypot rate in top-100 = 0</b> · every pick has a grounded reason · baseline lift quantified · <code>rank.py</code> runs from a fresh clone in <b>&lt;5 min CPU/offline</b> · deck tells one story in ≤10 slides.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> The 5 scored surfaces</h2>
+    <table>
+      <thead><tr><th>#</th><th>Scored surface</th><th>Weight / gate</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>NDCG@10 / @50</b> — top ordering</td><td>80% of composite</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>2</td><td>MAP / P@10</td><td>20% of composite</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>3</td><td>Reproduces in limits (Stage 3)</td><td>hard gate</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>4</td><td>Reasoning + git authenticity (Stage 4)</td><td>gate</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>5</td><td>Defend-your-work (Stage 5)</td><td>gate</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> Milestone gates — the path to win</h2>
+    <div class="timeline">
+      <div class="tl"><div class="day">G1 · Skeleton</div><div class="date">Day 1</div><div class="what">first <b>valid</b> CSV</div></div>
+      <div class="tl"><div class="day">G2 · Real ranker</div><div class="date">Day 2</div><div class="what">hybrid + multi-signal</div></div>
+      <div class="tl"><div class="day">G3 · Measured</div><div class="date">Day 3</div><div class="what">NDCG harness · honeypot 0</div></div>
+      <div class="tl"><div class="day">G4 · Explained</div><div class="date">Day 4</div><div class="what">reasoning · heroes · lift</div></div>
+      <div class="tl"><div class="day">G5 · Real &amp; shipped</div><div class="date">Day 5</div><div class="what">repro · sandbox · deck</div></div>
+      <div class="tl" style="border-top-color:var(--green)"><div class="day" style="color:var(--green)">G6 · Submitted</div><div class="date">Jun 28</div><div class="what">validated · uploaded</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> The war-room (sub-trackers)</h2>
+    <div class="grid g4">
+      <a class="card" href="../08_trackers/expectation_tracker.html" style="text-decoration:none"><h3>08 · Expectations</h3><p class="muted">evaluator + personal expectations met?</p></a>
+      <a class="card" href="../11_disqualification_watch/disqualification_watch.html" style="text-decoration:none"><h3>11 · DQ Watch</h3><p class="muted">safe from every DQ path?</p></a>
+      <a class="card" href="../12_layer_tracker/layer_tracker.html" style="text-decoration:none"><h3>12 · Layers</h3><p class="muted">each architecture layer built?</p></a>
+      <a class="card" href="../13_github_commit_tracker/commit_tracker.html" style="text-decoration:none"><h3>13 · Commits</h3><p class="muted">git history authentic?</p></a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span> The "we've won" checklist</h2>
+    <div class="card">
+      <ul class="check">
+        <li>Composite-driving metrics (NDCG@10/@50) maximized on local eval</li>
+        <li>Honeypot rate in top-100 = <b>0</b></li>
+        <li>≥2 hero candidates documented with evidence</li>
+        <li>Reproduces from fresh clone in &lt;5 min CPU/offline (timed)</li>
+        <li>Reasoning passes all 6 Stage-4 checks</li>
+        <li>Git history shows real iteration</li>
+        <li>Sandbox link live · deck → PDF · metadata honest</li>
+        <li>Submitted Jun 28 <b>morning</b>, then frozen</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>10 · Plan to Winner · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

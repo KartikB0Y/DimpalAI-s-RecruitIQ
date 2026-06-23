@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 · Design — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html" class="active">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">04 · Design</span>
+    <h1>Scoring math, contracts &amp; the CPU-only stack</h1>
+    <p>The "how it actually computes a number" doc. Everything here is CPU-only, offline at rank time, and reproducible.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The scoring formula</h2>
+    <pre><code>raw(c)      = Σ_category  w_category · subscore_category(c, R)   # interpretable weighted sum
+avail(c)    = behavioral availability multiplier  ∈ [0.4, 1.0]
+penalty(c)  = Σ dealbreaker penalties (consulting-only, research-only, title-chasing, …)
+FitScore(c) = clamp( raw(c) · avail(c) − penalty(c) , 0, 1 )
+honeypot(c) = consistency check → if impossible, force FitScore ≈ 0  (kept out of top 100)</code></pre>
+
+    <h3>Subscores (each in [0,1], from precomputed features)</h3>
+    <div class="card">
+      <div class="bar-row"><span class="bar-lbl">career_semantic_fit</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">0.32</span></div>
+      <div class="bar-row"><span class="bar-lbl">verified_skill_match</span><span class="bar-track"><span class="bar-fill" style="width:69%"></span></span><span class="bar-val">0.22</span></div>
+      <div class="bar-row"><span class="bar-lbl">seniority_fit</span><span class="bar-track"><span class="bar-fill" style="width:44%"></span></span><span class="bar-val">0.14</span></div>
+      <div class="bar-row"><span class="bar-lbl">domain_match</span><span class="bar-track"><span class="bar-fill" style="width:38%"></span></span><span class="bar-val">0.12</span></div>
+      <div class="bar-row"><span class="bar-lbl">location_logistics</span><span class="bar-track"><span class="bar-fill" style="width:38%"></span></span><span class="bar-val">0.12</span></div>
+      <div class="bar-row"><span class="bar-lbl">engineering_proof</span><span class="bar-track"><span class="bar-fill" style="width:25%"></span></span><span class="bar-val">0.08</span></div>
+    </div>
+
+    <h3>Behavioral multiplier (from redrob_signals)</h3>
+    <pre><code>avail = base(0.4) + 0.25·recency(last_active_date)   # logged in recently?
+                  + 0.15·open_to_work_flag
+                  + 0.20·recruiter_response_rate     # actually reachable?
+      → clamped to [0.4, 1.0]</code></pre>
+    <div class="callout warn">A perfect-on-paper ghost (stale + 5% response) lands near <b>0.4×</b> — exactly the JD's instruction. <b>Dealbreaker penalties:</b> <span class="pill p-p2">consulting-only</span> <span class="pill p-p2">research-only</span> <span class="pill p-p2">title-chasing</span> <span class="pill p-p2">CV/speech-only</span> <span class="pill p-p2">not-coding-18mo</span> <span class="pill p-p2">non-India-no-relocate</span></div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Data contracts (typed, Pydantic)</h2>
+    <pre><code>class FeatureVector(BaseModel):      # transparent, named — backbone of explainability
+    verified_skill_coverage: float
+    relevant_years: float
+    inferred_seniority: str
+    trajectory_score: float
+    product_vs_services: float
+    domain_match: float
+    availability: float
+    eng_proof: float
+    honeypot_flags: list[str]        # non-empty ⇒ exclude from top 100
+
+class ScoredCandidate(BaseModel):
+    candidate_id: str
+    fit_score: float
+    subscores: dict[str, float]      # the numeric "why"
+    reasoning: str                   # the narrated "why" (grounded, deterministic)
+    concerns: list[str]              # honest gaps</code></pre>
+    <div class="callout good"><code>subscores</code> + grounded <code>reasoning</code> make explainability <b>structural</b>, not bolted on.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Deterministic reasoning (no LLM at rank time)</h2>
+    <div class="callout info" style="border-left-color:var(--brand)">
+      <i>"ML Engineer, 6.4 yrs; built a product recommendation system at [product co] (matches the JD's ranking/search ask); 4 verified must-have skills (assessment-backed); active this week. Concern: 90-day notice."</i>
+    </div>
+    <p>A template engine selects clauses from the candidate's <b>real fields</b>, ordered by what drove the score. Rules: cite only facts present (zero hallucination) · include a concern on any gap · vary phrasing · <b>scale tone to rank</b> (rank-95 ⇒ "adjacent skills, filler"). Passes all six Stage-4 reasoning checks.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> The CPU-only stack</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Language / env</td><td>Python 3.11 + <b>uv</b> lockfile</td><td>reproducible fresh-clone installs</td></tr>
+        <tr><td>Data</td><td><b>Polars</b> / streaming json</td><td>fast, low-memory over 487 MB</td></tr>
+        <tr><td>Contracts</td><td><b>Pydantic v2</b></td><td>typed, testable, explainable</td></tr>
+        <tr><td>Embeddings (offline)</td><td><b>local</b> sentence model → <code>.npy</code></td><td>no API, no GPU at rank time</td></tr>
+        <tr><td>Sparse</td><td><b>bm25s</b> + RRF</td><td>exact must-have recall</td></tr>
+        <tr><td>Vector search (rank)</td><td><b>NumPy brute-force cosine</b></td><td>fits budget; no DB/infra</td></tr>
+        <tr><td>Storage</td><td>Parquet + .npy + pickled BM25</td><td>flat files, ≤5 GB, no server</td></tr>
+        <tr><td>Eval</td><td>custom NDCG/MAP/P@k + synthetic</td><td>no ground truth → triangulate</td></tr>
+        <tr><td>Config / quality</td><td>pydantic-settings · pytest · ruff</td><td>tunable weights; the production tax</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:13px">No Postgres, no pgvector, no GPU, no hosted LLM, no React-at-rank-time. Boring, debuggable, reproducible.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> Repo layout</h2>
+    <pre><code>dimpalai-recruit-iq/
+├── README.md                  # problem, ONE reproduce command, results
+├── pyproject.toml / uv.lock   # pinned deps
+├── submission_metadata.yaml   # required metadata
+├── config/config.yaml         # weights, thresholds, k, paths
+├── data/                      # (gitignored) candidates.jsonl
+├── artifacts/                 # features.parquet, vectors.npy, bm25/
+├── src/recruit_iq/
+│   ├── ingest.py  features.py  represent.py  embed.py
+│   ├── jd.py  retrieve.py  score.py  reason.py  models.py
+├── scripts/
+│   ├── build_artifacts.py     # OFFLINE (slow OK)
+│   └── rank.py                # ONLINE (≤5 min) → submission.csv
+├── eval/                      # NDCG/MAP/P@k + honeypot-rate self-check
+└── tests/</code></pre>
+    <div class="callout good"><b>Reproduce command:</b> <code>python scripts/rank.py --candidates ./data/candidates.jsonl --out ./submission.csv</code> &nbsp;(artifacts built once beforehand, documented as pre-computation).</div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>04 · Design · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

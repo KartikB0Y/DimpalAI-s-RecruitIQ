@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 · Concepts &amp; Depth — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html" class="active">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">09 · Concepts &amp; Depth</span>
+    <h1>The vocabulary &amp; how deep we go</h1>
+    <p>Every term in the architecture defined — and an explicit "depth dial" so we go deep where the JD rewards it (systems + evaluation) and stay shallow where it doesn't (model-training bling).</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The one mental model: Extractive vs Abstractive</h2>
+    <div class="grid g2">
+      <div class="callout good" style="margin:0"><b>Extractive / structured</b> — select &amp; decompose <i>real</i> evidence (scores, fields, sentences). Faithful by definition. <b>Everything we build is this.</b></div>
+      <div class="callout bad" style="margin:0"><b>Abstractive</b> — generate new prose (an LLM). Fluent, but can hallucinate. Kept out of the ranking + explanation pipeline.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> The depth dial — how far we go (/10)</h2>
+    <div class="card">
+      <div class="bar-row"><span class="bar-lbl">Ranking-systems design</span><span class="bar-track"><span class="bar-fill" style="width:90%"></span></span><span class="bar-val">9</span></div>
+      <div class="bar-row"><span class="bar-lbl">Evaluation methodology</span><span class="bar-track"><span class="bar-fill" style="width:90%"></span></span><span class="bar-val">9</span></div>
+      <div class="bar-row"><span class="bar-lbl">Hybrid retrieval</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">8</span></div>
+      <div class="bar-row"><span class="bar-lbl">Embeddings (applied)</span><span class="bar-track"><span class="bar-fill" style="width:70%"></span></span><span class="bar-val">7</span></div>
+      <div class="bar-row"><span class="bar-lbl">Learning-to-rank</span><span class="bar-track"><span class="bar-fill" style="width:60%"></span></span><span class="bar-val">6</span></div>
+      <div class="bar-row"><span class="bar-lbl">NLP / text processing</span><span class="bar-track"><span class="bar-fill teal" style="width:50%"></span></span><span class="bar-val">5</span></div>
+      <div class="bar-row"><span class="bar-lbl">Model training / fine-tuning</span><span class="bar-track"><span class="bar-fill teal" style="width:20%"></span></span><span class="bar-val">2</span></div>
+      <div class="bar-row"><span class="bar-lbl">Live MLOps / serving</span><span class="bar-track"><span class="bar-fill teal" style="width:30%"></span></span><span class="bar-val">3</span></div>
+      <div class="callout info" style="margin:14px 0 0">The shape — <b>deep on systems + evaluation, shallow on model-training bling</b> — <i>is</i> the JD's stated preference ("systems, not frameworks"). A feature, not a gap.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Glossary</h2>
+
+    <h3>Retrieval / IR</h3>
+    <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><b>Cascade / multi-stage ranking</b></td><td>recall-first → precision-later</td></tr>
+      <tr><td><b>Dense retrieval (bi-encoder)</b></td><td>embed query &amp; doc separately, compare by cosine — catches meaning</td></tr>
+      <tr><td><b>Sparse / lexical (BM25)</b></td><td>term-matching — catches exact must-have tokens</td></tr>
+      <tr><td><b>RRF</b></td><td>fuse two ranked lists by Σ 1/(k+rank)</td></tr>
+      <tr><td><b>ANN (HNSW/FAISS)</b></td><td>approx. NN index — <i>not needed</i> at 100K (brute force is exact &amp; faster)</td></tr>
+    </tbody></table>
+
+    <h3>Embeddings / NLP</h3>
+    <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><b>Sentence embedding</b></td><td>one vector per passage (SBERT)</td></tr>
+      <tr><td><b>Bi- vs cross-encoder</b></td><td>bi = fast recall; cross = slow precision rerank</td></tr>
+      <tr><td><b>Matryoshka</b></td><td>truncatable dims (use 384 of 768)</td></tr>
+      <tr><td><b>CPU models</b></td><td>bge-small-en-v1.5, all-MiniLM-L6-v2, e5-small-v2 (384-dim)</td></tr>
+    </tbody></table>
+
+    <h3>Ranking models / LTR</h3>
+    <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><b>Pointwise/pairwise/listwise</b></td><td>three ways to learn a ranking</td></tr>
+      <tr><td><b>LambdaMART</b></td><td>gradient-boosted trees for ranking — LightGBM, CPU, ms inference (Tier-B)</td></tr>
+      <tr><td><b>Weighted scoring</b></td><td>Σ wᵢ·subscoreᵢ — transparent baseline (Tier-A)</td></tr>
+      <tr><td><b>TreeSHAP</b></td><td>exact per-feature attributions — keeps Tier-B explainable</td></tr>
+    </tbody></table>
+
+    <h3>Evaluation</h3>
+    <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><b>NDCG@k</b></td><td>graded, position-discounted top-k quality (80% of our score)</td></tr>
+      <tr><td><b>MAP / MRR / P@k / recall@k</b></td><td>precision · first-hit · top-k relevance · retrieval coverage</td></tr>
+      <tr><td><b>Offline→online correlation</b></td><td>does an offline gain survive in production?</td></tr>
+      <tr><td><b>LLM-as-judge / pseudo-labels</b></td><td>LLM grades a sample offline → proxy ground truth</td></tr>
+      <tr><td><b>Ablation</b></td><td>drop a component, re-measure → proves it earns its place</td></tr>
+    </tbody></table>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>09 · Concepts &amp; Depth · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

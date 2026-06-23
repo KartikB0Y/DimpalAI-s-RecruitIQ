@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · Plan — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html" class="active">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">05 · Plan</span>
+    <h1>Day-by-day to June 28</h1>
+    <p>~5 working days. Walking skeleton first, depth second — a valid submission.csv on Day 1 removes all deadline risk.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The timeline</h2>
+    <div class="timeline">
+      <div class="tl"><div class="day">Day 1</div><div class="date">Jun 23</div><div class="what"><b>Walking skeleton</b> — ingest 100k, features + honeypot flags, naive score, first <b>valid CSV</b></div></div>
+      <div class="tl"><div class="day">Day 2</div><div class="date">Jun 24</div><div class="what"><b>Retrieval + scoring</b> — local embeddings, BM25, RRF, multi-signal FitScore + multiplier</div></div>
+      <div class="tl"><div class="day">Day 3</div><div class="date">Jun 25</div><div class="what"><b>Eval + tuning</b> — NDCG/MAP/P@k harness, honeypot self-check, tune weights, ablations</div></div>
+      <div class="tl"><div class="day">Day 4</div><div class="date">Jun 26</div><div class="what"><b>Reasoning + heroes</b> — grounded reasoning, 2–3 hero examples, baseline lift chart</div></div>
+      <div class="tl"><div class="day">Day 5</div><div class="date">Jun 27</div><div class="what"><b>Make it real</b> — fresh-clone test, README, metadata, sandbox link, deck → PDF</div></div>
+      <div class="tl" style="border-top-color:var(--green)"><div class="day" style="color:var(--green)">Submit</div><div class="date">Jun 28</div><div class="what"><b>Validate → submit early</b>, then freeze</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Priority matrix</h2>
+    <div class="grid g3">
+      <div class="card" style="border-top:4px solid var(--brand)">
+        <h3><span class="pill p-p0">P0</span> must exist</h3>
+        <ul>
+          <li>Ingest + features + <b>honeypot flags</b></li>
+          <li>Offline embeddings + hybrid retrieval</li>
+          <li>Multi-signal scoring + multiplier + penalties</li>
+          <li>Valid CSV writer + validator green</li>
+          <li>Local eval harness (NDCG/MAP/P@k)</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--sky)">
+        <h3><span class="pill p-p1">P1</span> wins points</h3>
+        <ul>
+          <li>Grounded deterministic reasoning</li>
+          <li>Hero examples + baseline lift chart</li>
+          <li>README, metadata, sandbox, deck PDF</li>
+          <li>Weight tuning + ablations</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--muted)">
+        <h3><span class="pill p-p2">P2</span> only if time</h3>
+        <ul>
+          <li>CPU cross-encoder rerank (if it fits)</li>
+          <li>Fairness/bias audit artifact</li>
+          <li>Extra polish</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout bad"><b>Skip:</b> live LLM at rank time · GPU · Postgres/pgvector · React UI · fine-tuning · agent frameworks.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Definition of done</h2>
+    <ul class="check">
+      <li><code>rank.py</code> produces a spec-valid CSV in <b>&lt;5 min on CPU, no network, ≤16 GB</b>, from a fresh clone</li>
+      <li>Measured honeypot rate in our top 100 is <b>0</b> (well under the 10% DQ line)</li>
+      <li>Every claim in the deck traces to a recorded local metric</li>
+      <li>10 random reasonings pass all six Stage-4 checks</li>
+      <li>A teammate who didn't build it runs one command → same CSV</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> Risks &amp; mitigations</h2>
+    <table>
+      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Runs over 5 min</td><td>Precompute offline; rank.py = pure NumPy + lookups; profile early</td></tr>
+        <tr><td>Honeypots in top 100 → DQ</td><td>Consistency filter from Day 1 + self-check before each submission</td></tr>
+        <tr><td>No ground-truth labels</td><td>Triangulate: offline LLM-judge + synthetic fits/non-fits + ablations</td></tr>
+        <tr><td>Only 3 submissions, no leaderboard</td><td>Validate locally; don't burn submissions experimenting</td></tr>
+        <tr><td>Flat git history flagged</td><td>Commit small/often with meaningful messages</td></tr>
+        <tr><td>Deadline slip</td><td>Walking skeleton Day 1; submit Jun 28 morning with buffer</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>05 · Plan · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 · Research — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html" class="active">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">02 · Research</span>
+    <h1>Dataset, EDA &amp; Signal Map</h1>
+    <p>"Spend time with the dataset before you build — the signals in the data will tell you more than any architecture decision." Every number below came from a full pass over all 100,000 records.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="grid g4">
+      <div class="stat"><div class="num">100,000</div><div class="lbl">candidate profiles (487 MB)</div></div>
+      <div class="stat t-sky"><div class="num">75.1%</div><div class="lbl">based in India</div></div>
+      <div class="stat t-amber"><div class="num">54.9%</div><div class="lbl">stale — inactive ~4 months</div></div>
+      <div class="stat t-red"><div class="num">~80</div><div class="lbl">honeypots (DQ if &gt;10% of top 100)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span> The pool is mostly irrelevant — by design</h2>
+    <div class="card">
+      <p>Top current titles each have ~5,500–5,800 people — and almost all are non-engineering. Genuine AI/ML titles total only <b>~852 (775 in India)</b>, and many of those are dealbreakers (research-only or junior). The real top picks include <b>plain-language fits hiding inside the Software Engineer / Full Stack / Data Scientist buckets.</b></p>
+      <div style="margin-top:14px">
+        <div class="bar-row"><span class="bar-lbl">Business Analyst</span><span class="bar-track"><span class="bar-fill amber" style="width:100%"></span></span><span class="bar-val">5833</span></div>
+        <div class="bar-row"><span class="bar-lbl">HR Manager</span><span class="bar-track"><span class="bar-fill amber" style="width:99.9%"></span></span><span class="bar-val">5830</span></div>
+        <div class="bar-row"><span class="bar-lbl">Mechanical Engineer</span><span class="bar-track"><span class="bar-fill amber" style="width:99.3%"></span></span><span class="bar-val">5791</span></div>
+        <div class="bar-row"><span class="bar-lbl">Accountant</span><span class="bar-track"><span class="bar-fill amber" style="width:98.8%"></span></span><span class="bar-val">5764</span></div>
+        <div class="bar-row"><span class="bar-lbl">Project Manager</span><span class="bar-track"><span class="bar-fill amber" style="width:98.6%"></span></span><span class="bar-val">5754</span></div>
+        <div class="bar-row"><span class="bar-lbl">Content Writer</span><span class="bar-track"><span class="bar-fill amber" style="width:98.2%"></span></span><span class="bar-val">5727</span></div>
+        <div class="bar-row"><span class="bar-lbl">Marketing Manager</span><span class="bar-track"><span class="bar-fill amber" style="width:94.7%"></span></span><span class="bar-val">5524</span></div>
+        <div class="bar-row"><span class="bar-lbl">Software Engineer</span><span class="bar-track"><span class="bar-fill" style="width:59.1%"></span></span><span class="bar-val">3450</span></div>
+        <div class="bar-row"><span class="bar-lbl">Full Stack Developer</span><span class="bar-track"><span class="bar-fill" style="width:49.3%"></span></span><span class="bar-val">2873</span></div>
+        <div class="bar-row"><span class="bar-lbl">Cloud Engineer</span><span class="bar-track"><span class="bar-fill" style="width:48.6%"></span></span><span class="bar-val">2836</span></div>
+        <div class="bar-row"><span class="bar-lbl">DevOps Engineer</span><span class="bar-track"><span class="bar-fill" style="width:47.8%"></span></span><span class="bar-val">2787</span></div>
+      </div>
+      <p class="muted" style="margin:10px 0 0;font-size:13px">Median experience 6.8 yrs (range 1.0–16.9) — the JD's 5–9 band covers a huge slice, so experience is a <i>filter</i>, not a <i>ranker</i>. 35% open-to-work · 35% GitHub-linked · 29% willing to relocate.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> The four traps (the whole game)</h2>
+    <div class="grid g2">
+      <div class="card"><h3>① Keyword-stuffers</h3><div class="callout warn" style="margin:0">Non-tech title (HR / Marketing / Content / Sales) with AI skills crammed in. Perfect to keyword match; not an engineer. <b>Counter:</b> require career history + assessment scores to back the claims.</div></div>
+      <div class="card"><h3>② Plain-language Tier-5 gems</h3><div class="callout good" style="margin:0">Genuine fits who built recsys/search/ranking at a product company but never use the buzzwords. <b>Counter:</b> embed the career <i>descriptions</i>, not keyword presence.</div></div>
+      <div class="card"><h3>③ Behavioral twins</h3><div class="callout info" style="margin:0">~Identical on paper; behavioral signals (active vs ghost) decide. <b>Counter:</b> the behavioral availability multiplier.</div></div>
+      <div class="card"><h3>④ Honeypots (~80)</h3><div class="callout bad" style="margin:0">Subtly impossible profiles ("expert" in 10 skills with 0 months used). Forced to tier 0. <b>&gt;10% of your top-100 = DISQUALIFICATION.</b> Counter: consistency checks.</div></div>
+    </div>
+    <div class="callout info">The provided <code>sample_submission.csv</code> ranks an "HR Manager with 9 AI core skills" at <b>rank 1</b> — that's trap ① on purpose. It is a what-NOT-to-do reference.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> The job decoded — must-haves vs deal-breakers</h2>
+    <div class="grid g2">
+      <div class="card" style="border-top:4px solid var(--green)">
+        <h3 style="color:var(--green)">✓ Must-haves (the gate)</h3>
+        <ul>
+          <li>Production <b>embeddings-based retrieval</b> (sentence-transformers / OpenAI / BGE / E5)</li>
+          <li>Production <b>vector DB / hybrid search</b> (Pinecone, Qdrant, FAISS, Elasticsearch…)</li>
+          <li><b>Strong Python</b> — they care about code quality</li>
+          <li><b>Ranking eval frameworks</b> — NDCG, MRR, MAP, A/B</li>
+          <li>Shipped an end-to-end <b>ranking / search / recsys</b> system at scale</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--red)">
+        <h3 style="color:var(--red)">✗ Deal-breakers (penalize / exclude)</h3>
+        <ul>
+          <li>Pure <b>research/academic</b>, no production</li>
+          <li>AI = only recent <b>LangChain→OpenAI</b>, no pre-LLM ML</li>
+          <li>Senior <b>not coding in 18 months</b></li>
+          <li><b>Title-chaser</b> (job-hop ~1.5 yrs for titles)</li>
+          <li><b>Consulting-only</b> career (TCS/Infosys/Wipro/Accenture/…)</li>
+          <li><b>CV / speech / robotics</b> without NLP/IR</li>
+          <li><b>Outside India</b> (no visa sponsorship)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout good"><b>The JD's own "right answer":</b> reason about the gap between what the JD <i>says</i> and what it <i>means</i>. A Tier-5 may never write "RAG" or "Pinecone"; a non-fit may list every AI keyword under a "Marketing Manager" title.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> RoleSpec — category weights</h2>
+    <div class="card">
+      <div class="bar-row"><span class="bar-lbl">Career semantic fit</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">0.32</span></div>
+      <div class="bar-row"><span class="bar-lbl">Verified skill match</span><span class="bar-track"><span class="bar-fill" style="width:69%"></span></span><span class="bar-val">0.22</span></div>
+      <div class="bar-row"><span class="bar-lbl">Seniority fit (5–9)</span><span class="bar-track"><span class="bar-fill" style="width:44%"></span></span><span class="bar-val">0.14</span></div>
+      <div class="bar-row"><span class="bar-lbl">Domain / NLP-IR</span><span class="bar-track"><span class="bar-fill" style="width:38%"></span></span><span class="bar-val">0.12</span></div>
+      <div class="bar-row"><span class="bar-lbl">Location / logistics</span><span class="bar-track"><span class="bar-fill" style="width:38%"></span></span><span class="bar-val">0.12</span></div>
+      <div class="bar-row"><span class="bar-lbl">Engineering proof</span><span class="bar-track"><span class="bar-fill" style="width:25%"></span></span><span class="bar-val">0.08</span></div>
+      <div class="callout info" style="margin:14px 0 0"><b>Behavioral availability</b> is applied as a <b>×0.4–1.0 multiplier</b> on top (a ghost can't be hired), and dealbreakers are subtractive penalties. Weights live in config — a tuning knob, not buried in code.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> Signal map (field → how it scores)</h2>
+    <table>
+      <thead><tr><th>Source field(s)</th><th>Derived signal</th><th>Direction</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>career_history[].description</code> + <code>summary</code> (embedded)</td><td>Semantic fit to role</td><td>⬆⬆ strongest</td><td>The plain-language Tier-5 detector</td></tr>
+        <tr><td><code>company</code>/<code>industry</code>/<code>company_size</code></td><td>Product vs services/consulting</td><td>⬆ / ⬇</td><td>Consulting-only = penalty; product = boost</td></tr>
+        <tr><td><code>skills[]</code> + <code>skill_assessment_scores</code></td><td>Verified skill match</td><td>⬆</td><td>Claim must be backed by duration/endorsements/assessment</td></tr>
+        <tr><td><code>current_title</code> + history titles</td><td>Title relevance + trajectory</td><td>⬆ / ⬇</td><td>Non-tech title = penalty; hop every ~1.5yr = penalty</td></tr>
+        <tr><td><code>years_of_experience</code> + durations</td><td>Seniority/level fit</td><td>⬆ band</td><td>Filter, not ranker (5–9, ideal 6–8)</td></tr>
+        <tr><td><code>location</code>/<code>country</code>/<code>willing_to_relocate</code></td><td>Geography fit</td><td>gate</td><td>India + metro or relocate; non-India near-exclude</td></tr>
+        <tr><td>behavioral availability/responsiveness</td><td>Availability multiplier</td><td>×0.4–1.0</td><td>Stale/unreachable/long-notice shrink score</td></tr>
+        <tr><td><code>github_activity_score</code>, OSS/certs</td><td>Engineering-proof boost</td><td>⬆ small</td><td>JD values OSS/external validation</td></tr>
+        <tr><td>consistency checks</td><td>Honeypot flag</td><td>exclude</td><td>DQ risk if in top 100</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span> Honeypot detection (DQ-critical)</h2>
+    <div class="callout bad">
+      Cheap CPU consistency rules: <b>(a)</b> <code>proficiency=="expert"</code> &amp; <code>duration_months==0</code> across multiple skills · <b>(b)</b> <code>years_of_experience</code> ≫ Σ career durations · <b>(c)</b> tenure exceeding the plausible age of the company · <b>(d)</b> "expert" with 0 endorsements and no/low assessment. We don't special-case them in ranking — we add a penalty so none reach the top 100, and <b>log the honeypot rate before submitting.</b>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>02 · Research · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

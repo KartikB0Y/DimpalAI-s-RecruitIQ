@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 · GitHub Commit Tracker — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html" class="active">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">13 · GitHub Commit Tracker</span>
+    <h1>When to commit — and why it's graded</h1>
+    <p>Stage 4 eliminates "flat git history with no iteration." How you commit is scored, not just the final code. Authentic history = small, frequent, meaningful commits that tell the build's story.</p>
+    <div class="crumbs">Last updated: June 23, 2026 · Day 0</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The rules of authentic history</h2>
+    <div class="grid g2">
+      <div class="callout good" style="margin:0"><b>Do:</b> commit small &amp; often · one logical change each · meaningful <code>feat:/fix:/test:</code> messages · show iteration (v1→v2) · commit eval results as proof.</div>
+      <div class="callout bad" style="margin:0"><b>Don't:</b> one giant "initial commit" · all commits on the last day · vague "update" messages · a codebase that's only LLM API calls.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> When to commit — cadence by day</h2>
+    <table>
+      <thead><tr><th>Day</th><th>Suggested commits</th></tr></thead>
+      <tbody>
+        <tr><td><b>1</b></td><td><code>chore: scaffold repo + uv</code> · <code>feat: ingest 100k</code> · <code>feat: features v1</code> · <code>feat: honeypot flags</code> · <code>feat: naive scorer + CSV</code> · <code>test: validator passes</code></td></tr>
+        <tr><td><b>2</b></td><td><code>feat: passages</code> · <code>feat: local embeddings → V.npy</code> · <code>feat: BM25</code> · <code>feat: retrieve+RRF</code> · <code>feat: Tier-A scorer</code> · <code>feat: behavioral multiplier</code></td></tr>
+        <tr><td><b>3</b></td><td><code>feat: NDCG/MAP harness</code> · <code>feat: anchors+rule-gold</code> · <code>feat: LLM-judge labels</code> · <code>feat: honeypot self-check</code> · <code>perf: tune weights v1→v2</code> · <code>feat: ablations</code></td></tr>
+        <tr><td><b>4</b></td><td><code>feat: extractive reasoning</code> · <code>feat: nearest-evidence</code> · <code>feat: Tier-B LambdaMART+SHAP</code> · <code>docs: hero examples</code> · <code>feat: baseline lift chart</code></td></tr>
+        <tr><td><b>5</b></td><td><code>feat: Dockerfile + 1-cmd repro</code> · <code>fix: pin seeds</code> · <code>docs: README</code> · <code>chore: metadata.yaml</code> · <code>feat: sandbox</code> · <code>docs: deck</code></td></tr>
+        <tr><td><b>Jun 28</b></td><td><code>chore: final submission.csv (validated, honeypot=0)</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Commit log</h2>
+    <table>
+      <thead><tr><th>#</th><th>Date</th><th>Message</th><th>Layer</th></tr></thead>
+      <tbody>
+        <tr><td>—</td><td>Jun 23</td><td class="muted">(first commit when repo scaffolds)</td><td>0</td></tr>
+        <tr><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> Authenticity checklist (Stage-4)</h2>
+    <div class="card">
+      <ul class="check">
+        <li>≥ ~25–40 commits across ≥5 distinct days (not all on the last day)</li>
+        <li>Messages describe <i>what &amp; why</i>, not "update"</li>
+        <li>A few commits show iteration/correction (v1→v2)</li>
+        <li>Eval/ablation result commits present (proof of measurement)</li>
+        <li>No single commit that dumps the whole codebase</li>
+        <li>Repo reachable; organizer access grantable at Stage 3</li>
+      </ul>
+      <div class="callout info" style="margin-bottom:0"><b>Tip:</b> commit the <code>Documents/</code> docs too — they show the thinking evolved, which reinforces authenticity.</div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>13 · GitHub Commit Tracker · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

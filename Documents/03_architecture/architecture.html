@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 · Architecture — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html" class="active">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">03 · Architecture</span>
+    <h1>Offline pre-compute + a fast, offline CPU ranker</h1>
+    <p>The contest rules make a live-LLM pipeline illegal at ranking time. This is the design that fits the rules and still wins.</p>
+    <div class="crumbs">📦 <a href="tech_stack.html" style="color:#c7d2fe"><b>See the full Tech Stack →</b></a></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The constraint that shapes everything</h2>
+    <div class="grid g2" style="align-items:start">
+      <table>
+        <thead><tr><th>Constraint (ranking step)</th><th>Limit</th></tr></thead>
+        <tbody>
+          <tr><td>Runtime</td><td><b>≤ 5 minutes</b> wall-clock</td></tr>
+          <tr><td>Memory</td><td><b>≤ 16 GB</b> RAM</td></tr>
+          <tr><td>Compute</td><td><b>CPU only — no GPU</b></td></tr>
+          <tr><td>Network</td><td><b>OFF</b> — no OpenAI/Anthropic/any API</td></tr>
+          <tr><td>Disk</td><td>≤ 5 GB intermediate</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info" style="margin-top:0">
+        <b>The loophole we build around:</b> <i>"pre-computation may exceed the 5-minute window; only the ranking step must fit it."</i><br><br>
+        So the whole architecture is one idea: <b>do the heavy, smart work OFFLINE and once; make the ranking step a fast, dumb, deterministic lookup-and-score.</b> Enforced by re-running our code in a sandboxed Docker (Stage 3).
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Two worlds — Offline vs Online</h2>
+
+    <div class="lane offline" style="margin-bottom:18px">
+      <div class="lane-title">⚙ Offline — build artifacts once (slow / GPU / network OK on OUR machine)</div>
+      <div class="flow">
+        <div class="node in">candidates.jsonl<small>100,000 profiles</small></div>
+        <div class="arrow"></div>
+        <div class="node">1 · Ingest &amp; normalize<small>clean, typed, null-aware</small></div>
+        <div class="arrow"></div>
+        <div class="node">2 · Feature engineering<small>verified skills · seniority · trajectory · consistency / honeypot flags</small></div>
+        <div class="arrow"></div>
+        <div class="node">3 · Profile passages → 4 · Local embeddings + 5 · BM25 index</div>
+        <div class="arrow"></div>
+        <div class="node out">artifacts/<small>features.parquet · vectors.npy · bm25 · role_spec.json</small></div>
+      </div>
+    </div>
+
+    <div class="center muted" style="margin:-4px 0 14px">▼ artifacts on disk ▼</div>
+
+    <div class="lane online">
+      <div class="lane-title">⚡ Online — rank.py (≤5 min · ≤16 GB · CPU only · NO network)</div>
+      <div class="flow">
+        <div class="node">Load artifacts</div>
+        <div class="arrow"></div>
+        <div class="node">6 · Retrieve — dense kNN + BM25, RRF fuse<small>recall → ~1,000 candidates (NumPy brute-force, no GPU)</small></div>
+        <div class="arrow"></div>
+        <div class="node">7 · Multi-signal score<small>weighted subscores × behavioral multiplier − dealbreaker penalties</small></div>
+        <div class="arrow"></div>
+        <div class="node danger">8 · Honeypot / consistency filter<small>keep traps out of the top 100</small></div>
+        <div class="arrow"></div>
+        <div class="node">9 · Sort → top 100 → 10 · Deterministic reasoning</div>
+        <div class="arrow"></div>
+        <div class="node out">submission.csv</div>
+      </div>
+    </div>
+
+    <div class="callout good">The embedding model and all features are computed <b>offline</b>. At ranking time we only do <b>vector math + table lookups + arithmetic</b> — trivially inside 5 minutes on CPU.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Why no live LLM (and why that's fine)</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Rules forbid it</h3><p class="muted">No network, 5 min for 100k — a per-candidate API call can't fit.</p></div>
+      <div class="card"><h3>It's the right call anyway</h3><p class="muted">The JD itself says an LLM-per-candidate system <i>"cannot scale to a 200K pool in production."</i> Building the cheap, scalable version is what they're testing.</p></div>
+      <div class="card"><h3>We may use it offline</h3><p class="muted">An LLM can help author passages / sanity-check features offline — but committed artifacts are static and <code>rank.py</code> touches no network. Declared honestly.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> What changed from the original (pre-data) plan</h2>
+    <table>
+      <thead><tr><th>Original blueprint</th><th>Status</th><th>Replacement</th></tr></thead>
+      <tbody>
+        <tr><td>Claude reasoning per candidate (live)</td><td><span class="pill p-risk">illegal at rank time</span></td><td>Deterministic, field-grounded reasoning</td></tr>
+        <tr><td>OpenAI embeddings at query time</td><td><span class="pill p-risk">network off</span></td><td><b>Local</b> embeddings, precomputed offline</td></tr>
+        <tr><td>Postgres + pgvector</td><td><span class="pill p-risk">overkill / infra</span></td><td>Flat files: <code>.parquet</code> + <code>.npy</code> + BM25</td></tr>
+        <tr><td>FastAPI + React UI at rank time</td><td><span class="pill p-todo">not needed</span></td><td>Tiny sandbox demo only (Stage-3 req)</td></tr>
+        <tr><td>Langfuse / MLflow live tracing</td><td><span class="pill p-risk">network/infra</span></td><td>Local logging + local eval harness</td></tr>
+        <tr><td>GPU cross-encoder reranker</td><td><span class="pill p-doing">optional</span></td><td>CPU reranker only if it fits budget; else skip</td></tr>
+      </tbody>
+    </table>
+    <div class="callout info"><b>Kept from the original thinking:</b> recall-first cascade · hybrid dense+sparse retrieval · multi-signal interpretable scoring · evidence-grounded reasoning · bias-awareness · modular typed stages.</div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>03 · Architecture · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

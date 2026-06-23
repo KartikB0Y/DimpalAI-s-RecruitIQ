@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 · Expectations — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html" class="active">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">07 · Expectations</span>
+    <h1>What we're graded on — &amp; Kartik's goals</h1>
+    <p>The evaluators' rubric + the 5-stage gauntlet, plus the personal success criteria. Build for the scoreboard, not the ego.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">1</span> The quantitative score (Stage 2 — the gate)</h2>
+    <div class="card">
+      <div class="bar-row"><span class="bar-lbl">NDCG@10</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">0.50</span></div>
+      <div class="bar-row"><span class="bar-lbl">NDCG@50</span><span class="bar-track"><span class="bar-fill" style="width:60%"></span></span><span class="bar-val">0.30</span></div>
+      <div class="bar-row"><span class="bar-lbl">MAP</span><span class="bar-track"><span class="bar-fill teal" style="width:30%"></span></span><span class="bar-val">0.15</span></div>
+      <div class="bar-row"><span class="bar-lbl">P@10</span><span class="bar-track"><span class="bar-fill teal" style="width:10%"></span></span><span class="bar-val">0.05</span></div>
+      <pre style="margin:14px 0 0"><code>Final = 0.50·NDCG@10 + 0.30·NDCG@50 + 0.15·MAP + 0.05·P@10</code></pre>
+    </div>
+    <div class="callout warn"><b>80% of the score is top-10 + top-50 ordering.</b> Get the top 50 right; the tail barely matters. Scored <b>once</b> after close — no live leaderboard, no feedback. Honeypots = tier 0, so ranking them high lowers NDCG <i>and</i> risks the Stage-3 DQ.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> The 5-stage gauntlet</h2>
+    <div class="flow">
+      <div class="node">① Format validation<small>eliminated by: any spec violation</small></div>
+      <div class="arrow"></div>
+      <div class="node">② Scoring<small>eliminated by: score below the advancement cutoff</small></div>
+      <div class="arrow"></div>
+      <div class="node danger">③ Code repro + honeypot<small>eliminated by: can't reproduce in limits · honeypot rate &gt;10% · missing repo</small></div>
+      <div class="arrow"></div>
+      <div class="node">④ Manual review<small>eliminated by: failed reasoning checks · flat git history · "just LLM API calls"</small></div>
+      <div class="arrow"></div>
+      <div class="node out">⑤ Defend-your-work interview<small>eliminated by: can't explain architecture · contradicts code</small></div>
+    </div>
+    <div class="callout info">AI tools are <b>allowed and expected</b> — the pipeline is designed so AI-assisted work with real engineering passes, and AI-only "paste-and-pray" fails at Stages 3–5. Declare AI use honestly.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Stage-4 reasoning checks (the <code>reasoning</code> column)</h2>
+    <table>
+      <thead><tr><th>Check</th><th>What they want</th></tr></thead>
+      <tbody>
+        <tr><td>Specific facts</td><td>real profile facts (years, title, named skills, signal values)</td></tr>
+        <tr><td>JD connection</td><td>ties to specific JD requirements, not generic praise</td></tr>
+        <tr><td>Honest concerns</td><td>acknowledges gaps where the candidate has them</td></tr>
+        <tr><td>No hallucination</td><td>every claim exists in the profile — fabricated skills = red flag</td></tr>
+        <tr><td>Variation</td><td>the 10 sampled reasonings are substantively different</td></tr>
+        <tr><td>Rank consistency</td><td>tone matches rank (no glowing rank-95, no critical rank-5)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> How our choices earn their place</h2>
+    <table>
+      <thead><tr><th>Expectation</th><th>Where we earn it</th></tr></thead>
+      <tbody>
+        <tr><td>Strong NDCG@10/@50</td><td>Hybrid recall + multi-signal scoring + trap removal</td></tr>
+        <tr><td>MAP / P@10</td><td>Verified-skill + behavioral filtering keeps relevant high</td></tr>
+        <tr><td>Reproducible in limits</td><td>Offline pre-compute; rank.py = pure CPU NumPy, &lt;5 min, no net</td></tr>
+        <tr><td>Honeypot rate ≤10%</td><td>Consistency filter + pre-submit self-check → target 0</td></tr>
+        <tr><td>Reasoning quality</td><td>Field-grounded, varied, rank-consistent generator</td></tr>
+        <tr><td>Git authenticity</td><td>Small, frequent, meaningful commits across 5 days</td></tr>
+        <tr><td>Defend the work</td><td>No magic numbers — every weight in config, explainable</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> Kartik's personal goals</h2>
+    <div class="card">
+      <ul class="check">
+        <li><b>G1</b> — Submit a complete, valid entry before June 28 (finishing &gt; perfect)</li>
+        <li><b>G2</b> — Actually understand my own system end-to-end (the interview demands it)</li>
+        <li><b>G3</b> — Learn hybrid retrieval + ranking + eval hands-on (career leverage)</li>
+        <li><b>G4</b> — A portfolio-worthy GitHub repo</li>
+        <li><b>G5</b> — Get seen by the Redrob team</li>
+        <li><b>G6</b> — Do it without burning out — submit Jun 28 morning with buffer</li>
+      </ul>
+      <div class="callout good" style="margin-bottom:0"><b>How I'll know I personally won:</b> even if the score isn't #1 — I shipped a real, working, explainable ranker, I understand every line, and I learned retrieval + ranking + evaluation doing it.</div>
+    </div>
+    <p class="muted" style="font-size:13px">✏️ These goals are a starting draft — edit <code>kartik_personal_goals.md</code> to your truth.</p>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>07 · Expectations · June 2026</span>
+  </div>
+</div>
+</body>
+</html>

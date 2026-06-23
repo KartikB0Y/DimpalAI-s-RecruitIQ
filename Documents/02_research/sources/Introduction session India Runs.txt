@@ -1,0 +1,555 @@
+Hello. Hi, everyone. Welcome.
+I am Shweta, and welcome to the
+introductory session of India runs. We
+are really glad that you decided to join
+us today. And whether you have already
+registered for India runs hackathon or
+you are still figuring out,
+this session is specifically for you.
+And either way, you are in the right
+place. So, in the next 30 to 40 minutes,
+we are going to walk you through
+everything what India runs is all about,
+tags, timelines, how to make a
+submission, what the people on the other
+side of the table are looking for, and
+what it actually takes to win. And but a
+few few quick housekeeping rules before
+we start. So, whatever questions that
+you might have throughout the session,
+you can just drop it in the comment
+section. We are going to take your
+queries, but at the end of the session.
+And during the session, if you ask any
+questions or anything, we hope that
+we are like audible and clear clearly
+visible to you. So, you can just drop a
+quick maybe thumbs up in the comment
+section so that you know that uh you are
+listening to us. And also, the session
+is being recorded. So, um if at any
+point of time you need to refer back,
+you don't need to worry because you can
+just log in to your hackathon dashboard,
+and you will be able to see the
+recording on demand as and when you
+require it.
+So, let's start.
+Okay. So, let me start with the simple
+version, that is what India runs is all
+about. So, India runs is a nationwide AI
+innovation challenge or our AI
+innovation hackathon. It is built by
+Tech Drop AI and HackerEarth, and the
+core idea is very straightforward. We
+basically want everyone, builders,
+thinkers, creators from across India to
+build solutions, to think of solutions
+that actually reflects and solves the
+core problem that India is facing. Not
+AI translated from somewhere else, not
+AI built at some other country, but AI
+that actually works for all the citizen
+of India. And uh we are going to also
+help you to build that thing from ground
+up based on how India works, hires,
+learns, and grows. That is basically the
+mission here. And everything else we are
+again going to talk about in the rest of
+the session today as we flow from that.
+Also,
+um there is a combined cash pool prize
+of 50 lakhs, which is distributed across
+various categories and tracks. And as I
+mentioned, the hackathon is very
+inclusive. It includes developers,
+builders, thinkers, um people from
+commerce background, from MBA
+background, and any other thing that you
+can think of. As long as you have an
+idea, as long as you have a solution
+that can make India better for the uh
+for the people that live here, then this
+hackathon is for you.
+So, with that, let me hand it over to
+Felix. He is the founder and CEO of
+Redrob, and he's going to take us
+through the entire vision of India runs,
+how it came into picture, and also other
+program details like you can
+participate, what to do after joining,
+what are the rewards, and more.
+So, hi Felix, how are you?
+Hi. Hi, Shweta. Um yeah, uh namaskar.
+Um
+Aap se milkar khushi hui. Mera naam
+Felix hai. And uh it's great to meet
+everyone. Thank you so much for joining
+here uh today, and um I'm Felix, uh
+founder and CEO of Redrob, and uh it's
+uh a genuinely a pleasure. Bahut
+dhanyawad for joining.
+Um okay, so uh let me just get to it. Um
+India, as everyone knows, has
+extraordinary talent. We have scale, we
+have ambition, and uh anyone who has
+spent time in this country knows that
+there are no
+there is no shortage of brilliant people
+uh with brilliant ideas. But here's the
+honest reality. A lot of AI systems
+being built today aren't still built for
+how India actually works, not for how
+India hires, not for how India learns,
+not for how people here actually
+navigate their careers and their daily
+lives. And part of that reason is
+simple. Not enough of the right people
+have ever been given the stage to build.
+India runs was created to change that.
+We wanted to build an open platform
+where developers can build, students can
+pitch, creators can tell stories, and
+strategists can design, and everyone is
+treated as a real participant with a
+real shot at winning. No degree
+barriers, no stream restrictions,
+uh no you need to come from a certain
+kind of background to be here. That is
+why Red Rob uh India runs and um with
+with HackerEarth Skill exists.
+Now, uh what makes uh India run
+different? Um first, it is open to
+everyone. No degree requirement, no
+stream restriction, uh no must be a CS
+student. If you have the drive, there is
+a track for you. Second, uh there are
+ways to participate. You don't have to
+code to be able to code to compete. We
+have a track for builders, we have a
+track for thinkers and strategists, and
+a track for creators as well. Three
+completely different entry points into
+the same movement. Uh third, the
+problems are real Indian problems. We're
+not asking you to solve hypothetical uh
+ambiguous challenges. Track one is a
+genuine hiring and AI problem that Red
+Rob AI itself is working on. The
+Ideathon asks you to think about how AI
+products actually should grow in India.
+And fourth, it goes beyond prize money.
+I mean, yes, there is a 50 lakh cash
+prize pool, and that matters, too,
+because we think that people should be
+rewarded for their great ideas. But the
+visibility, the collaboration
+opportunities, the recognition, the
+certificate, uh and getting seen by the
+Red Rob AI team, those are the outcomes
+that long last longer than the prize. So
+that's what makes it different. Um and
+so India runs is divided into three
+tracks.
+Uh and you should
+think of of them as completely three
+different types of participants getting
+the same stage. Track one is for the
+builders. If you write code, code, if
+you build systems, and if data and AI is
+your thing, this is your track. Uh track
+two is for the thinkers. If your
+strength is ideas, strategy, and uh
+product thinking or design,
+track two is the one for you. And then
+track three is for the storytellers. If
+you create content, make reels, write
+threads, have a voice on social media,
+this is your lane. You are starting
+conversations about AI in India, and the
+best conversation wins. Three three
+tracks, one stage, and you can
+participate in more than one, which we
+will come to when we talk about the
+rules. Now, let me go into each one in
+detail.
+So, track one is called intelligent
+candidate discovery, and it sits inside
+the data and AI challenge. Here is the
+problem that you are solving. India has
+millions of talented professionals, but
+the tools used to find the right person
+for the right job, they're still mostly
+running on keyword filters. You put in a
+title, you get back a list, and half the
+time the best person for the role never
+shows up because their profile didn't
+have the exact words the filters were
+looking for. Your job in track one is to
+build something small, smarter.
+Uh you will receive a real candidate
+data set, um
+a LinkedIn-style professional careers um
+career metadata, platform activity
+signals, and you will receive a complex
+job description. Your task is to build a
+system that can rank the most relevant
+candidates to the top in a way that it's
+that is intelligent, reasoned, and
+explainable. What can you build? Um AI
+ranking systems, semantic search
+pipelines, retrieval systems, LM-powered
+workflows, etc. The architecture is
+completely open. We are not telling you
+how to solve it. We are telling you what
+the outcome should look like. You will
+be judged on the quality of your
+ranking, the clarity of your
+methodology, and whether a human can
+understand why your system made the
+decisions it did.
+Uh what to submit is a GitHub repository
+of your complete working code, a ranked
+candidate output file in the format we
+provide, and a methodology document
+explaining your approach. And the most
+important tip that I can give you for
+track one,
+spend time with the data set before you
+start building. The signals in the data
+will tell you more than what any
+architecture decision will.
+And second, uh track two is the
+ideathon. The focus is the future of AI
+in India, and it has three problem
+statements. You pick one. Problem
+statement one is for technical builders
+who want to ideate rather than code.
+Think AI product ideas, AI workflow
+concepts, AI systems architecture
+architecture at the conceptual level.
+Problem statement two is for MBAs,
+product managers, growth thinkers
+thinkers, and strategists. We are
+thinking you to We are asking you to
+think about a Bharat first AI
+experience. How should an AI platform
+grow in India? What does a user journey
+look like? What is the monetization
+model? What makes it go viral? This is a
+real product and growth strategy work.
+Problem statement three is for students,
+designers, creators, and first-time
+participants. Design one AI-powered
+feature or experience that genuinely
+improves everyday life in India. It
+doesn't have to be complex. It has to be
+real, clear, and built out around how
+people actually live.
+For all three problem statements, the
+submission format is the same, a PDF
+pitch deck. That's it. No code required
+for PS2 uh and PS3. Um What should your,
+you know, deck include? Uh
+the problem you're solving and why it
+matters, your proposed solution and how
+it works, the user journey. Walk us
+through exactly how someone uses what
+you built. And if you have mock-ups,
+wireframes, any visuals, include them.
+They're optional, but they always help.
+As everyone knows, India is a very
+visual country. One tip that I cannot
+say enough for this track is that keep
+your deck under 10 slides. Clarity wins
+over volume every single time and that
+goes the same for me. Uh when I pitch to
+investors or VCs, they always want to
+see very a very clear vision. The best
+pitches start with a very specific
+problem, not a broad one. Not, you know,
+AI need India needs AI to improve. Tell
+me about one person, one specific
+moment, one thing that is harder than it
+should be and then show me your fix.
+And then third is the social media
+challenge and the brief is the simplest
+of the three. Post your honest, original
+take on AI in India on any platform in
+any format. A reel, a LinkedIn post, a
+thread, uh you know, a Twitter post, a a
+blog, whatever format you create best
+in, use it. The only condition is is
+that it must be posted publicly. Uh
+whatever format, you know, like it is,
+um it must include in hashtag #IndiaRuns
+and you must be registered so your entry
+is counted. What do we want to see? A
+clear point of view, not, you know,
+again, AI is important, that is not a
+take. We want to know what you actually
+think, what should change, what is
+missing. What should What would you
+build if you could? Uh what What does AI
+in India need uh to get right that is
+currently getting wrong? Uh original
+thinking here uh
+wins here over production quality. Uh
+similar to how
+how Y Combinator videos are made.
+Original thinking is always more
+important than production value. You
+don't need a studio setup, you need
+something worth reading or watching. Uh
+another tip for this area is that track
+three has an earlier timeline than the
+other two. So, if this is your track,
+pay attention to the dates we are going
+about to go through.
+Um the
+Um so uh who should, you know, like um
+part participate? The honest answer is
+that anyone curious enough to build. But
+to be spe- specific, engineers and
+developers,
+uh you are home in track one. MBAs and
+product thinkers, uh the ideathon is
+literally written for you in mind. Uh
+creators and designers, track three uh
+and PS3 were built with you in mind.
+Students and first-time participants, we
+mean this when you say that we need we
+do not need prior hackathon experience.
+Uh
+no prior hackathon experience needed.
+This in particular was designed for
+people who have not done every- anything
+like this before. The thing that I want
+everyone to hear is we have designed
+every track so that the person who has
+never been in a room like this before
+has a same shot as the person who has
+been doing this for years. We wanted to
+level the playing field.
+Now, important reminders. Participation
+is completely free. No registration fee,
+nothing. We want this to be a free uh
+and a very level playing ground for
+everyone. You can participate as solo or
+as a team. Teams can be up to four
+members, and teams do not all have to be
+from the same city or the same college.
+Build your best team from wherever they
+are. You're allowed to participate in
+multiple tracks if you want to post for
+track two and also do track three,
+that's completely fine as well. India
+runs is an open is open across all of
+India, any city, any college, any state
+uh from Kerala to uh you know,
+Hyderabad, um wherever you are, please
+feel free to join. And finally,
+beginners can participate. I cannot
+stress this enough. If you have never
+done a hackathon be- before, if you have
+never submitted a pitch deck before, or
+if you have never posted content before,
+this is the time to start. You are
+welcome here. India's time on the global
+stage is here, and as everyone knows,
+India is on track is growing very, very
+rapidly, and this is India's time to
+shine, and it is your moment to shine.
+Uh that is it from my side. Thank you so
+much.
+Dhanyawad.
+Um okay. Um So, here uh are is the key
+dates. Um
+Uh you know, uh and please save these.
+Screenshot this slide if you need to. Uh
+24th May uh
+is track two ideation ideathon
+submissions open and track three social
+media challenge submissions open. If
+you're in either of these tracks, you
+can start submitting this from this
+date. Uh June 3rd, uh social media
+challenge shortlist announcement. Um
+June, you know, uh
+8th, um all registrations close. If you
+have not registered yet, uh this is your
+hard deadline. Please, please uh
+remember this. No new participants after
+June 8th.
+Uh 28th June, both track one data
+challenge submissions and track two
+ideathon submissions close on the same
+day.
+July uh July 2nd, evaluation for track
+one and track two begins. July 3rd, uh
+evaluation closes, and July 16th, grand
+finale, uh which is virtual. And July
+2nd 22nd will be um results will be
+announced. Uh track three's
+participants, your deadline is
+significantly earlier than track one and
+track two, so please plan accordingly.
+Uh second, um registrations close on 8th
+June. Again, I'm emphasizing this, which
+means even if your submission deadline
+is later, you must must be registered
+before June 8th. And third, the grand
+finale on July 16th is for fully virtual
+and open to everyone, not just
+finalists.
+[sighs]
+Uh, this time
+everyone builds.
+Think Okay, thank you so much.
+Thank you so much, Felix. That
+was a [clears throat] great session.
+Thank you so much for walking us through
+the entire process. I'm sure our
+audience is a lot more clear now on what
+they need to do.
+So now
+um, can we just move to this slide once
+again?
+Okay. So, now for all our audience, I
+see a lot of questions are already there
+in the comment section. So, maybe we can
+just pick up a few and answer those. And
+for the rest, they can reach out to us
+on the support email, and we'll be like
+more than happy to answer. So, there are
+a few questions around the data set that
+is required for track one. So, um, that
+we will be sharing with you guys next
+week, so that you can start building
+your solutions.
+Now,
+um, there are some more questions around
+can Okay, can we use any AI tools to
+make PPT, or will it be disqualified?
+So, Felix, do you have any
+recommendations or suggestions on the AI
+tools or technologies that they need or
+want to use?
+Uh, yeah, absolutely. Um, I think, you
+know, AI tools, especially, um, you
+know, like, uh, um, everyone is using AI
+these days. I think it's very, very, um,
+you know, uh,
+uh, it's should be very encouraged. Uh,
+of course, you know, this is an AI
+challenge. So, I think utilizing AI, um,
+is is open to everyone. Um, I don't
+think, you know, like, I I think it
+should be encouraged. Um, and everyone,
+of course, in living in this day and
+age um
+go use AI. Learn AI. If you haven't used
+AI before, use it. Red Rob AI is also
+available for everyone.
+Okay. Okay. Next is
+um there were some questions around like
+if they can participate in multiple
+tracks, which I think you have already
+mentioned that let's say if I want to do
+a social media submission in track three
+while I also want to build a solution in
+track one, I can do that. So, one person
+can make submissions in multiple tracks
+as long as they have an idea and a
+solution.
+Oh my god. Then
+uh uh um
+There were also some questions around if
+they can make like teams across
+different colleges and cities, which
+also is something that feels that you
+have mentioned that
+they can participate from various
+campuses, various cities. They can form
+a team together.
+Yes, absolutely. Um I think, you know,
+uh
+India is is a huge country, 1.46 billion
+people.
+Anyone from anywhere can participate.
+Okay. Okay. Then there are some
+questions around how many number of
+submissions they can make. So, in each
+track you get only one submission
+attempt, but since you can participate
+in multiple tracks, so that's why you
+can have multiple submissions. But let's
+say if I have built any solution in
+let's say data track, which is the track
+one challenge one, then I can make only
+one submission in challenge one to be
+fair to everyone so that any any
+features or whatever you want to
+include, you make that in one good
+solution and then submit it. So, per
+team or per member only one solution is
+allowed per track.
+Now for those who are asking about
+problem statements, so the problem
+statements are already listed on the
+website for all the three tracks. So,
+you You not have to identify a local
+challenge or anything from your own. You
+can just for each of the track, you can
+just visit the website or you can also
+visit the challenges section of your
+dashboard and there you'll be able to
+see the problem statement or the
+challenge that we are asking you to
+solve as part of this program.
+For again for data set and for
+submission templates, we'll be sharing
+that next week with all the registered
+participants. So, if anyone have not
+registered, so please do so. The
+registrations will be closing next
+month, but then you'll also need some
+time to work on your solutions and make
+submissions on time.
+So, make sure that you register really
+fast. You invite your peers to join in,
+your friends to join in.
+Okay.
+So, I believe Felix, that's all that I
+needed to cover from my end. Do you have
+like
+any final thoughts to share before we
+end today's session?
+Uh
+no. Um thank you so much everyone and uh
+I really enjoyed today's session and um
+looking forward to what everyone submits
+and uh again, India is on track to
+become one of the world's greatest
+countries and uh
+that's why I my my house is in Sector
+75 Noida.
+Uh
+I you know, like uh it's uh it's I love
+India and um yeah, uh we are building,
+you know, um the team at Red Rob and um
+is building uh
+AI for India and we're very excited to
+see what's next and uh what people
+submit. Thank you so very much.
+Thank you so much for your time. Thank
+you so much everyone for joining. We
+understand you still have a lot of
+questions, so uh we'll see you you can
+always reach out to us on support. It's
+support at the rate afterskill.com and
+we'll make sure that we get back to you
+on time.
+Great. Thank you so much everyone for
+joining. Have a great weekend.
+Thank you. -

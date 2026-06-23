@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 · Disqualification Watch — DimpalAI Recruit IQ</title>
+<link rel="stylesheet" href="../_assets/theme.css">
+</head>
+<body>
+
+<nav class="topnav">
+<a href="../01_vision/vision.html">01 · Vision</a>
+<a href="../02_research/research.html">02 · Research</a>
+<a href="../03_architecture/architecture.html">03 · Architecture</a>
+<a href="../04_design/design.html">04 · Design</a>
+<a href="../05_plan/plan.html">05 · Plan</a>
+<a href="../06_opportunity/opportunity.html">06 · Opportunity</a>
+<a href="../07_kartik_expectations/expectations.html">07 · Expectations</a>
+<a href="../08_trackers/expectation_tracker.html">08 · Trackers</a>
+<a href="../09_concepts_and_depth/concepts.html">09 · Concepts</a>
+<a href="../10_plan_to_winner/plan_to_winner.html">10 · Win Plan</a>
+<a href="../11_disqualification_watch/disqualification_watch.html" class="active">11 · DQ Watch</a>
+<a href="../12_layer_tracker/layer_tracker.html">12 · Layers</a>
+<a href="../13_github_commit_tracker/commit_tracker.html">13 · Commits</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">11 · Disqualification Watch 🚨</span>
+    <h1>Every way to get DQ'd — and our guard</h1>
+    <p>Disqualification ignores how good your ranking is. One format slip or one honeypot cluster voids everything. This board tracks every elimination path and our defense.</p>
+    <div class="crumbs">Last updated: June 23, 2026 · Day 0</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="callout bad">
+      <b>The two that end the game instantly:</b> a honeypot rate &gt;10% in your top-100, and code that can't reproduce in 5 min / 16 GB / CPU / no-net. Guard these from Day 1 and re-verify before <i>every</i> submission.
+    </div>
+    <p class="muted" style="font-size:13px">Status legend: <span class="pill p-done">🟢 guarded &amp; verified</span> <span class="pill p-doing">🟡 guard built</span> <span class="pill p-risk">🔴 at risk</span> <span class="pill p-todo">⬜ not addressed</span></p>
+  </section>
+
+  <section>
+    <h2><span class="num">A</span> Stage 1 — Format auto-reject</h2>
+    <table>
+      <thead><tr><th>#</th><th>DQ trigger</th><th>Our guard</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Not exactly 100 data rows</td><td>writer asserts 100; validator in CI</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>2</td><td>Ranks not 1–100 each once / start at 0</td><td>generate ranks 1..100; validator</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>3</td><td>Duplicate / non-existent candidate_id</td><td>dedupe + membership check</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>4</td><td>Score not non-increasing by rank</td><td>sort desc, tie-break id asc</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>5</td><td>Wrong header / not UTF-8 / not .csv</td><td>fixed header; UTF-8 write</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>6</td><td>All scores identical</td><td>continuous FitScore; assert variance&gt;0</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>7</td><td>Missing sandbox link</td><td>HF Space / Colab linked in metadata</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">B</span> Stage 3 — Reproduction + honeypot</h2>
+    <table>
+      <thead><tr><th>#</th><th>DQ trigger</th><th>Our guard</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr style="background:#fff7f7"><td>8</td><td><b>Honeypot rate &gt;10% in top-100</b></td><td>consistency filter → ~0; <b>pre-submit self-check = 0</b></td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr style="background:#fff7f7"><td>9</td><td><b>Can't reproduce in 5min/16GB/CPU/no-net</b></td><td>offline pre-compute; pure NumPy; timed run + Dockerfile</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>10</td><td>Missing / fabricated repo</td><td>real repo + committed artifacts + build script</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>11</td><td>Non-deterministic CSV</td><td>fixed seeds → byte-for-byte repro</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">C</span> Stage 4 — Manual review</h2>
+    <table>
+      <thead><tr><th>#</th><th>DQ trigger</th><th>Our guard</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>12</td><td>Failed reasoning checks (hallucination, templated, rank-mismatch)</td><td>non-LLM extractive reasoning, faithful by construction</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>13</td><td>Flat git history / single dump</td><td>commit small &amp; often from Day 1 (see 13)</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>14</td><td>Codebase is "entirely LLM API calls"</td><td>rank pipeline has zero LLM calls</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">D</span> Stage 5 &amp; Process</h2>
+    <table>
+      <thead><tr><th>#</th><th>DQ / risk</th><th>Our guard</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>15</td><td>Can't explain architecture / contradicts code</td><td>no magic numbers; Kartik owns every decision (see 12)</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>16</td><td>Burned all 3 submissions experimenting</td><td>validate locally; submit deliberately</td><td><span class="pill p-todo">⬜</span></td></tr>
+        <tr><td>17</td><td>11:59 PM upload failed</td><td>submit Jun 28 morning with buffer</td><td><span class="pill p-todo">⬜</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">∑</span> Risk summary</h2>
+    <div class="grid g4">
+      <div class="stat t-red"><div class="num">7</div><div class="lbl">Stage 1 · format triggers</div></div>
+      <div class="stat t-red"><div class="num">4</div><div class="lbl">Stage 3 · repro/honeypot</div></div>
+      <div class="stat t-amber"><div class="num">3</div><div class="lbl">Stage 4 · review</div></div>
+      <div class="stat t-amber"><div class="num">3</div><div class="lbl">Stage 5 + process</div></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>DimpalAI Recruit IQ — Intelligent Candidate Discovery</span>
+    <span>11 · Disqualification Watch · June 2026</span>
+  </div>
+</div>
+</body>
+</html>
